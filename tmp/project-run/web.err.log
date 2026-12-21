@@ -1,0 +1,298 @@
+⨯ ./apps/web/app/(dashboard)/attendance-sites/page.jsx:8:1
+Module not found: Can't resolve './attendance-sites.css'
+[0m [90m  6 |[39m [36mimport[39m [33mGoogleAttendanceMap[39m [36mfrom[39m [32m'./GoogleAttendanceMap'[39m[33m;[39m
+ [90m  7 |[39m [36mimport[39m [32m'../attendance-reports/attendance-reports.css'[39m[33m;[39m
+[31m[1m>[22m[39m[90m  8 |[39m [36mimport[39m [32m'./attendance-sites.css'[39m[33m;[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m  9 |[39m
+ [90m 10 |[39m [36mfunction[39m [33mSiteForm[39m({ site[33m,[39m employees[33m,[39m onSave }) {
+ [90m 11 |[39m   [36mconst[39m [pin[33m,[39m setPin] [33m=[39m useState(() [33m=>[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlatitude) [33m&&[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlongitude)[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/app/(dashboard)/attendance-sites/page.jsx:8:1
+Module not found: Can't resolve './attendance-sites.css'
+[0m [90m  6 |[39m [36mimport[39m [33mGoogleAttendanceMap[39m [36mfrom[39m [32m'./GoogleAttendanceMap'[39m[33m;[39m
+ [90m  7 |[39m [36mimport[39m [32m'../attendance-reports/attendance-reports.css'[39m[33m;[39m
+[31m[1m>[22m[39m[90m  8 |[39m [36mimport[39m [32m'./attendance-sites.css'[39m[33m;[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m  9 |[39m
+ [90m 10 |[39m [36mfunction[39m [33mSiteForm[39m({ site[33m,[39m employees[33m,[39m onSave }) {
+ [90m 11 |[39m   [36mconst[39m [pin[33m,[39m setPin] [33m=[39m useState(() [33m=>[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlatitude) [33m&&[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlongitude)[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/app/(dashboard)/attendance-sites/page.jsx:8:1
+Module not found: Can't resolve './attendance-sites.css'
+[0m [90m  6 |[39m [36mimport[39m [33mGoogleAttendanceMap[39m [36mfrom[39m [32m'./GoogleAttendanceMap'[39m[33m;[39m
+ [90m  7 |[39m [36mimport[39m [32m'../attendance-reports/attendance-reports.css'[39m[33m;[39m
+[31m[1m>[22m[39m[90m  8 |[39m [36mimport[39m [32m'./attendance-sites.css'[39m[33m;[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m  9 |[39m
+ [90m 10 |[39m [36mfunction[39m [33mSiteForm[39m({ site[33m,[39m employees[33m,[39m onSave }) {
+ [90m 11 |[39m   [36mconst[39m [pin[33m,[39m setPin] [33m=[39m useState(() [33m=>[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlatitude) [33m&&[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlongitude)[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/app/(dashboard)/attendance-sites/page.jsx:8:1
+Module not found: Can't resolve './attendance-sites.css'
+[0m [90m  6 |[39m [36mimport[39m [33mGoogleAttendanceMap[39m [36mfrom[39m [32m'./GoogleAttendanceMap'[39m[33m;[39m
+ [90m  7 |[39m [36mimport[39m [32m'../attendance-reports/attendance-reports.css'[39m[33m;[39m
+[31m[1m>[22m[39m[90m  8 |[39m [36mimport[39m [32m'./attendance-sites.css'[39m[33m;[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m  9 |[39m
+ [90m 10 |[39m [36mfunction[39m [33mSiteForm[39m({ site[33m,[39m employees[33m,[39m onSave }) {
+ [90m 11 |[39m   [36mconst[39m [pin[33m,[39m setPin] [33m=[39m useState(() [33m=>[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlatitude) [33m&&[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlongitude)[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/app/(dashboard)/attendance-sites/page.jsx:8:1
+Module not found: Can't resolve './attendance-sites.css'
+[0m [90m  6 |[39m [36mimport[39m [33mGoogleAttendanceMap[39m [36mfrom[39m [32m'./GoogleAttendanceMap'[39m[33m;[39m
+ [90m  7 |[39m [36mimport[39m [32m'../attendance-reports/attendance-reports.css'[39m[33m;[39m
+[31m[1m>[22m[39m[90m  8 |[39m [36mimport[39m [32m'./attendance-sites.css'[39m[33m;[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m  9 |[39m
+ [90m 10 |[39m [36mfunction[39m [33mSiteForm[39m({ site[33m,[39m employees[33m,[39m onSave }) {
+ [90m 11 |[39m   [36mconst[39m [pin[33m,[39m setPin] [33m=[39m useState(() [33m=>[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlatitude) [33m&&[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlongitude)[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/app/(dashboard)/attendance-sites/page.jsx:8:1
+Module not found: Can't resolve './attendance-sites.css'
+[0m [90m  6 |[39m [36mimport[39m [33mGoogleAttendanceMap[39m [36mfrom[39m [32m'./GoogleAttendanceMap'[39m[33m;[39m
+ [90m  7 |[39m [36mimport[39m [32m'../attendance-reports/attendance-reports.css'[39m[33m;[39m
+[31m[1m>[22m[39m[90m  8 |[39m [36mimport[39m [32m'./attendance-sites.css'[39m[33m;[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m  9 |[39m
+ [90m 10 |[39m [36mfunction[39m [33mSiteForm[39m({ site[33m,[39m employees[33m,[39m onSave }) {
+ [90m 11 |[39m   [36mconst[39m [pin[33m,[39m setPin] [33m=[39m useState(() [33m=>[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlatitude) [33m&&[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlongitude)[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/app/(dashboard)/attendance-sites/page.jsx:8:1
+Module not found: Can't resolve './attendance-sites.css'
+[0m [90m  6 |[39m [36mimport[39m [33mGoogleAttendanceMap[39m [36mfrom[39m [32m'./GoogleAttendanceMap'[39m[33m;[39m
+ [90m  7 |[39m [36mimport[39m [32m'../attendance-reports/attendance-reports.css'[39m[33m;[39m
+[31m[1m>[22m[39m[90m  8 |[39m [36mimport[39m [32m'./attendance-sites.css'[39m[33m;[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m  9 |[39m
+ [90m 10 |[39m [36mfunction[39m [33mSiteForm[39m({ site[33m,[39m employees[33m,[39m onSave }) {
+ [90m 11 |[39m   [36mconst[39m [pin[33m,[39m setPin] [33m=[39m useState(() [33m=>[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlatitude) [33m&&[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlongitude)[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/app/(dashboard)/attendance-sites/page.jsx:8:1
+Module not found: Can't resolve './attendance-sites.css'
+[0m [90m  6 |[39m [36mimport[39m [33mGoogleAttendanceMap[39m [36mfrom[39m [32m'./GoogleAttendanceMap'[39m[33m;[39m
+ [90m  7 |[39m [36mimport[39m [32m'../attendance-reports/attendance-reports.css'[39m[33m;[39m
+[31m[1m>[22m[39m[90m  8 |[39m [36mimport[39m [32m'./attendance-sites.css'[39m[33m;[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m  9 |[39m
+ [90m 10 |[39m [36mfunction[39m [33mSiteForm[39m({ site[33m,[39m employees[33m,[39m onSave }) {
+ [90m 11 |[39m   [36mconst[39m [pin[33m,[39m setPin] [33m=[39m useState(() [33m=>[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlatitude) [33m&&[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlongitude)[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/app/(dashboard)/attendance-sites/page.jsx:8:1
+Module not found: Can't resolve './attendance-sites.css'
+[0m [90m  6 |[39m [36mimport[39m [33mGoogleAttendanceMap[39m [36mfrom[39m [32m'./GoogleAttendanceMap'[39m[33m;[39m
+ [90m  7 |[39m [36mimport[39m [32m'../attendance-reports/attendance-reports.css'[39m[33m;[39m
+[31m[1m>[22m[39m[90m  8 |[39m [36mimport[39m [32m'./attendance-sites.css'[39m[33m;[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m  9 |[39m
+ [90m 10 |[39m [36mfunction[39m [33mSiteForm[39m({ site[33m,[39m employees[33m,[39m onSave }) {
+ [90m 11 |[39m   [36mconst[39m [pin[33m,[39m setPin] [33m=[39m useState(() [33m=>[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlatitude) [33m&&[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlongitude)[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/app/(dashboard)/attendance-sites/page.jsx:8:1
+Module not found: Can't resolve './attendance-sites.css'
+[0m [90m  6 |[39m [36mimport[39m [33mGoogleAttendanceMap[39m [36mfrom[39m [32m'./GoogleAttendanceMap'[39m[33m;[39m
+ [90m  7 |[39m [36mimport[39m [32m'../attendance-reports/attendance-reports.css'[39m[33m;[39m
+[31m[1m>[22m[39m[90m  8 |[39m [36mimport[39m [32m'./attendance-sites.css'[39m[33m;[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m  9 |[39m
+ [90m 10 |[39m [36mfunction[39m [33mSiteForm[39m({ site[33m,[39m employees[33m,[39m onSave }) {
+ [90m 11 |[39m   [36mconst[39m [pin[33m,[39m setPin] [33m=[39m useState(() [33m=>[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlatitude) [33m&&[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlongitude)[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/app/(dashboard)/attendance-sites/page.jsx:8:1
+Module not found: Can't resolve './attendance-sites.css'
+[0m [90m  6 |[39m [36mimport[39m [33mGoogleAttendanceMap[39m [36mfrom[39m [32m'./GoogleAttendanceMap'[39m[33m;[39m
+ [90m  7 |[39m [36mimport[39m [32m'../attendance-reports/attendance-reports.css'[39m[33m;[39m
+[31m[1m>[22m[39m[90m  8 |[39m [36mimport[39m [32m'./attendance-sites.css'[39m[33m;[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m  9 |[39m
+ [90m 10 |[39m [36mfunction[39m [33mSiteForm[39m({ site[33m,[39m employees[33m,[39m onSave }) {
+ [90m 11 |[39m   [36mconst[39m [pin[33m,[39m setPin] [33m=[39m useState(() [33m=>[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlatitude) [33m&&[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlongitude)[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/app/(dashboard)/attendance-sites/page.jsx:8:1
+Module not found: Can't resolve './attendance-sites.css'
+[0m [90m  6 |[39m [36mimport[39m [33mGoogleAttendanceMap[39m [36mfrom[39m [32m'./GoogleAttendanceMap'[39m[33m;[39m
+ [90m  7 |[39m [36mimport[39m [32m'../attendance-reports/attendance-reports.css'[39m[33m;[39m
+[31m[1m>[22m[39m[90m  8 |[39m [36mimport[39m [32m'./attendance-sites.css'[39m[33m;[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m  9 |[39m
+ [90m 10 |[39m [36mfunction[39m [33mSiteForm[39m({ site[33m,[39m employees[33m,[39m onSave }) {
+ [90m 11 |[39m   [36mconst[39m [pin[33m,[39m setPin] [33m=[39m useState(() [33m=>[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlatitude) [33m&&[39m [33mNumber[39m[33m.[39misFinite(site[33m.[39mlongitude)[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/attendance-sites/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⚠ Fast Refresh had to perform a full reload when ./apps/web/lib/notifications.js changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload when ./apps/web/lib/notifications.js changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload when ./apps/web/lib/notifications.js changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+npm error Lifecycle script `dev` failed with error:
+npm error code 1
+npm error path C:\Users\IT-ENG-HAKAM\Desktop\test\apps\web
+npm error workspace delta-plus-web@1.0.0
+npm error location C:\Users\IT-ENG-HAKAM\Desktop\test\apps\web
+npm error command failed
+npm error command C:\Windows\system32\cmd.exe /d /s /c next dev --hostname localhost

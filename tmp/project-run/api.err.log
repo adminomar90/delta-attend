@@ -1,0 +1,7 @@
+npm error Lifecycle script `dev` failed with error:
+npm error code 1
+npm error path C:\Users\IT-ENG-HAKAM\Desktop\test\apps\api
+npm error workspace delta-plus-api@1.0.0
+npm error location C:\Users\IT-ENG-HAKAM\Desktop\test\apps\api
+npm error command failed
+npm error command C:\Windows\system32\cmd.exe /d /s /c nodemon src/server.js

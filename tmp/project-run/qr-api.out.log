@@ -1,0 +1,3 @@
+✓ Connected to MongoDB
+✓ API running on port 4000
+[0mPOST /api/network-docs/qr/verify [32m200[0m 15.409 ms - 16[0m

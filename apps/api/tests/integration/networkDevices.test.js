@@ -30,13 +30,14 @@ test('device CRUD encrypts credentials, enforces permissions and unlinks IPs on 
       { fullName: 'Viewer', email: 'viewer@test.invalid', passwordHash: 'test', role: 'SERVICE_STAFF', customPermissions: ['VIEW_NETWORK_DOCUMENTATION'] },
       { fullName: 'Secret Viewer', email: 'secret@test.invalid', passwordHash: 'test', role: 'SERVICE_STAFF', customPermissions: ['VIEW_NETWORK_DOCUMENTATION', 'VIEW_NETWORK_SECRETS', 'EXPORT_NETWORK_REPORTS'] },
     ]);
+    users.push(await UserModel.create({ fullName: 'No access', email: 'none@test.invalid', passwordHash: 'test', role: 'WAREHOUSE_KEEPER' }));
     const tokens = users.map((user) => authTokenService.sign({ sub: String(user._id), role: user.role }));
     const customer = await NetworkCustomerModel.create({ name: 'Test Customer', createdBy: users[0]._id });
     const branch = await NetworkBranchModel.create({ name: 'Main', customer: customer._id, createdBy: users[0]._id });
     const app = express(); app.use(express.json({ limit: '10mb' })); app.use('/network', routes); app.use(errorHandler);
     server = await new Promise((resolve) => { const listener = app.listen(0, '127.0.0.1', () => resolve(listener)); });
     const call = async (actor, method, path, body, status = 200) => {
-      const response = await fetch(`http://127.0.0.1:${server.address().port}/network${path}`, { method, headers: { Authorization: `Bearer ${tokens[actor]}`, 'Content-Type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(20000) });
+      const response = await fetch(`http://127.0.0.1:${server.address().port}/network${path}`, { method, headers: { ...(actor === null ? {} : { Authorization: `Bearer ${tokens[actor]}` }), 'Content-Type': 'application/json' }, ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(20000) });
       const result = await response.json(); assert.equal(response.status, status, JSON.stringify(result)); return result;
     };
     const password = ' Camera-Secret-123 ';
@@ -63,6 +64,30 @@ test('device CRUD encrypts credentials, enforces permissions and unlinks IPs on 
     await call(0, 'POST', `/branches/${branch._id}/devices`, { ...input, managementIp: '999.2.3.4' }, 400);
     const created = await call(0, 'POST', `/branches/${branch._id}/devices`, input, 201);
     const deviceId = created.device.id, secretId = created.device.secret.id;
+    const labelPath = '/qr/' + deviceId + '/label';
+    const changePath = '/qr/' + deviceId + '/change';
+    const [label, duplicate] = await Promise.all([call(0, 'POST', labelPath, {}), call(1, 'POST', labelPath, {})]);
+    assert.equal(label.url, duplicate.url);
+    assert.match(Buffer.from(label.pdf, 'base64').toString('latin1'), /MediaBox \[0 0 113\.385827 85\.03937\]/);
+    const token = label.url.split('/').pop();
+    assert.match(token, /^[\w-]{32}$/);
+    assert.deepEqual(await call(null, 'POST', '/qr/verify', { token }), { active: true });
+    await call(null, 'POST', '/qr/resolve', { token }, 401);
+    await call(3, 'POST', '/qr/resolve', { token }, 403);
+    await call(3, 'POST', labelPath, {}, 403);
+    assert.deepEqual(await call(1, 'POST', '/qr/resolve', { token }), {
+      customer: String(customer._id), branch: String(branch._id), device: deviceId,
+    });
+    assert.equal((await NetworkDeviceModel.findById(deviceId).lean()).qrToken, undefined);
+    await call(1, 'POST', changePath, { action: 'revoke' }, 403);
+    await call(0, 'POST', changePath, { action: 'revoke' });
+    assert.deepEqual(await call(1, 'POST', labelPath, {}), { active: false });
+    assert.deepEqual(await call(null, 'POST', '/qr/verify', { token }), { active: false });
+    await call(0, 'POST', changePath, { action: 'reissue' });
+    const replacement = await call(1, 'POST', labelPath, {});
+    assert.notEqual(label.url, replacement.url);
+    assert.deepEqual(await call(null, 'POST', '/qr/verify', { token: replacement.url.split('/').pop() }), { active: true });
+    await call(1, 'POST', '/qr/resolve', { token }, 404);
     assert.equal(created.device.username, 'operator');
     assert.ok(!JSON.stringify(created).includes(password)); assert.equal(created.device.secret.ciphertext, undefined);
     const secret = await NetworkSecretModel.findById(secretId);

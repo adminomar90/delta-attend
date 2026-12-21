@@ -62,6 +62,7 @@ export default function LoginPage() {
       // Ensure data is saved before redirecting
       setTimeout(() => {
         const next = new URLSearchParams(window.location.search).get('next');
+        if (/^\/d\/[\w-]{32}$/.test(next)) return window.location.replace(next);
         router.push(resolveCustodyReturnPath(next, window.location.origin) || '/dashboard');
       }, 100);
     } catch (err) {

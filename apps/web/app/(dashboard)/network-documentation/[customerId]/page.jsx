@@ -54,6 +54,7 @@ export default function NetworkCustomerWorkspacePage() {
   const canRevealSecrets = hasPermission(currentUser, Permission.VIEW_NETWORK_SECRETS);
 
   const [workspace, setWorkspace] = useState(null);
+  const [openDevice, setOpenDevice] = useState('');
   const [activeTab, setActiveTab] = useState('overview');
   const [selectedBranchId, setSelectedBranchId] = useState('');
   const [branchForm, setBranchForm] = useState(emptyBranchForm);
@@ -78,7 +79,15 @@ export default function NetworkCustomerWorkspacePage() {
       setWorkspace(response.workspace || null);
       const branches = response.workspace?.branches || [];
       const firstBranchId = branches[0]?.id || branches[0]?._id || '';
-      const requestedBranchId = new URLSearchParams(window.location.search).get('branch');
+      const query = new URLSearchParams(window.location.search);
+      const requestedBranchId = query.get('branch');
+      const deviceId = query.get('device');
+      if (deviceId && byBranch(response.workspace?.devices, requestedBranchId).some(item => (item.id || item._id) === deviceId)) {
+        setActiveTab('inventory');
+        setOpenDevice(deviceId);
+        query.delete('device');
+        window.history.replaceState(window.history.state, '', window.location.pathname + '?' + query);
+      }
       setSelectedBranchId((current) => branches.some((branch) => (branch.id || branch._id) === current) ? current
         : branches.some((branch) => (branch.id || branch._id) === requestedBranchId) ? requestedBranchId : firstBranchId);
     } catch (err) {
@@ -249,7 +258,7 @@ export default function NetworkCustomerWorkspacePage() {
 
       {activeTab === 'inventory' ? (
         <section className="card section">
-          <NetworkDevicesPanel key={selectedBranchId || 'no-branch'} branchId={selectedBranchId} branchName={selectedBranch?.name || ''} devices={branchDevices} canManage={canManageDevices} canReveal={canRevealSecrets} canExport={canManageDevices || hasPermission(currentUser, Permission.EXPORT_NETWORK_REPORTS)} onReload={load} />
+          <NetworkDevicesPanel openDevice={openDevice} onOpened={() => setOpenDevice('')} key={selectedBranchId || 'no-branch'} branchId={selectedBranchId} branchName={selectedBranch?.name || ''} devices={branchDevices} canManage={canManageDevices} canReveal={canRevealSecrets} canExport={canManageDevices || hasPermission(currentUser, Permission.EXPORT_NETWORK_REPORTS)} onReload={load} />
 
           <details style={{ marginTop: 24, borderTop: '1px solid var(--border)', paddingTop: 18 }}><summary style={{ cursor: 'pointer', fontWeight: 700 }}>إعدادات الشبكة المتقدمة (IP / VLAN / WAN / VPN / Wi-Fi)</summary>
 

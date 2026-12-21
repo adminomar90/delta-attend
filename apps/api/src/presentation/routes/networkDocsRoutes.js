@@ -44,7 +44,8 @@ import {
   updateNetworkWifiProfile,
   uploadNetworkAttachments,
 } from '../controllers/networkDocsController.js';
-import { requireAuth } from '../middlewares/authMiddleware.js';
+import { requireAuth, requireCurrentAuth } from '../middlewares/authMiddleware.js';
+import { verifyDeviceQr, resolveDeviceQr, deviceLabel, changeDeviceQr } from '../controllers/deviceQrController.js';
 import {
   canApproveNetworkBaseline,
   canExportNetworkReports,
@@ -65,8 +66,8 @@ import { uploadNetworkAttachmentMiddleware, uploadImportFileMiddleware } from '.
 
 const networkDocsRoutes = Router();
 
-networkDocsRoutes.use(requireAuth);
-networkDocsRoutes.use(requireAnyPermission(
+networkDocsRoutes.post('/qr/verify', verifyDeviceQr);
+const networkAccess = requireAnyPermission(
   Permission.VIEW_NETWORK_DOCUMENTATION,
   Permission.MANAGE_NETWORK_CUSTOMERS,
   Permission.MANAGE_NETWORK_BRANCHES,
@@ -81,8 +82,14 @@ networkDocsRoutes.use(requireAnyPermission(
   Permission.EXPORT_NETWORK_REPORTS,
   Permission.VIEW_NETWORK_SECRETS,
   Permission.VIEW_NETWORK_CHANGE_LOG,
-));
+);
 
+networkDocsRoutes.use('/qr', requireCurrentAuth, networkAccess);
+networkDocsRoutes.post('/qr/resolve', resolveDeviceQr);
+networkDocsRoutes.post('/qr/:id/label', deviceLabel);
+networkDocsRoutes.post('/qr/:id/change', canManageNetworkDevices, changeDeviceQr);
+
+networkDocsRoutes.use(requireAuth, networkAccess);
 networkDocsRoutes.get('/dashboard/summary', networkDocsDashboardSummary);
 
 networkDocsRoutes.get('/customers', listNetworkCustomers);

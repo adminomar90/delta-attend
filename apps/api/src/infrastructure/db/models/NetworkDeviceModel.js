@@ -6,6 +6,8 @@ import {
 
 const networkDeviceSchema = new mongoose.Schema(
   {
+    // Missing until first print. Null means explicitly revoked.
+    qrToken: { type: String, select: false },
     customer: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'NetworkCustomer',
@@ -133,5 +135,9 @@ networkDeviceSchema.index(
     },
   },
 );
+
+networkDeviceSchema.index({ qrToken: 1 }, {
+  unique: true, partialFilterExpression: { qrToken: { $type: 'string' } },
+});
 
 export const NetworkDeviceModel = mongoose.model('NetworkDevice', networkDeviceSchema);

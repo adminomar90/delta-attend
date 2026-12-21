@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { api } from '../../lib/api';
+import DeviceQrModal from './DeviceQrModal';
 import CameraExcelActions from './CameraExcelActions';
 
 const categories = [['CAMERA', 'كاميرات مراقبة'], ['NVR', 'أجهزة تسجيل'], ['SWITCH', 'سويجات'], ['ROUTER', 'راوترات'], ['FIREWALL', 'جدار ناري'], ['ACCESS_POINT', 'أجهزة الإرسال WiFi'], ['IP_PBX', 'بدالات'], ['PRINTER', 'طابعات'], ['SERVER', 'سيرفرات'], ['UPS', 'معلومات منافذ السويجات'], ['OTHER', 'أجهزة أخرى']];
@@ -13,11 +14,19 @@ const id = (value) => String(value?._id || value?.id || value || '');
 const empty = (type) => ({ name: '', deviceType: type === 'ALL' ? 'CAMERA' : type, cameraNumber: '', switchNumber: '', switchPort: '', portNumber: '', patchPanelPort: '', patchPanelNumber: '', connectedDeviceType: '', vlanNumber: '', portCount: '', managementIp: '', username: '', extensionNumber: '', password: '', vendor: '', model: '', serialNumber: '', macAddress: '', physicalLocation: '', notes: '' });
 const normalize = (value) => String(value || '').normalize('NFKD').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا');
 
-export default function NetworkDevicesPanel({ branchId, branchName, devices, canManage, canReveal, canExport = canManage, onReload }) {
+export default function NetworkDevicesPanel({ openDevice, onOpened, branchId, branchName, devices, canManage, canReveal, canExport = canManage, onReload }) {
   const [category, setCategory] = useState('ALL'), [search, setSearch] = useState('');
   const [modal, setModal] = useState(null), [busy, setBusy] = useState(false), [error, setError] = useState(''), [info, setInfo] = useState('');
   const [revealed, setRevealed] = useState({}), [revealing, setRevealing] = useState('');
   const [pingResults, setPingResults] = useState({}), [pinging, setPinging] = useState({});
+  useEffect(() => {
+    if (!openDevice) return;
+    const device = devices.find(item => id(item) === openDevice);
+    if (device) {
+      setModal({ mode: 'details', device });
+      onOpened();
+    }
+  }, [openDevice, devices, onOpened]);
   const visible = useMemo(() => devices.filter((device) => (category === 'ALL' || device.deviceType === category)
     && normalize([device.name, device.cameraNumber, device.switchNumber, device.switchPort, device.portNumber, device.patchPanelPort, device.patchPanelNumber, device.connectedDeviceType, device.vlanNumber, device.portCount, labels[device.deviceType], device.managementIp, device.username, device.extensionNumber, device.vendor, device.model, device.serialNumber, device.physicalLocation].join(' ')).includes(normalize(search).trim())), [devices, category, search]);
   const cameraView = category === 'CAMERA';
@@ -92,12 +101,13 @@ export default function NetworkDevicesPanel({ branchId, branchName, devices, can
         {category === 'IP_PBX' ? <td><bdi>{device.extensionNumber || '-'}</bdi></td> : null}
         <td><bdi>{device.deviceType === 'UPS' ? 'ضمن التفاصيل' : device.username || '-'}</bdi></td>
         <td>{device.deviceType === 'UPS' ? 'ضمن التفاصيل' : device.secret ? <div className="credential-cell"><code dir="ltr">{revealed[id(device)] ?? '••••••••'}</code>{canReveal ? <button type="button" className="btn btn-soft btn-sm" disabled={revealing === id(device)} onClick={() => reveal(device)}>{revealing === id(device) ? 'جار الكشف...' : revealed[id(device)] !== undefined ? 'إخفاء' : 'كشف'}</button> : null}</div> : <span className="muted">غير مسجلة</span>}</td></>}
-        <td><div className="row-actions"><button type="button" className="btn btn-soft btn-sm" onClick={() => { setError(''); setModal({ mode: 'details', device }); }}>عرض التفاصيل</button><button type="button" className="btn btn-soft btn-sm" disabled={!device.managementIp || !!pinging[id(device)] || busy} title="فحص الاستجابة من خادم النظام" onClick={() => ping(device)}>{pinging[id(device)] ? 'جار الفحص...' : 'Ping'}</button>{canManage ? <><button type="button" className="btn btn-soft btn-sm" disabled={busy} onClick={() => edit(device)}>تعديل</button><button type="button" className="btn btn-danger btn-sm" disabled={busy} onClick={() => { setError(''); setModal({ mode: 'delete', device }); }}>حذف</button></> : null}</div>
+        <td><div className="row-actions"><button type="button" className="btn btn-soft btn-sm" onClick={() => { setError(''); setModal({ mode: 'details', device }); }}>عرض التفاصيل</button><button type="button" className="btn btn-soft btn-sm" onClick={() => setModal({ mode: 'qr', device })}>طباعة QR Code</button><button type="button" className="btn btn-soft btn-sm" disabled={!device.managementIp || !!pinging[id(device)] || busy} title="فحص الاستجابة من خادم النظام" onClick={() => ping(device)}>{pinging[id(device)] ? 'جار الفحص...' : 'Ping'}</button>{canManage ? <><button type="button" className="btn btn-soft btn-sm" disabled={busy} onClick={() => edit(device)}>تعديل</button><button type="button" className="btn btn-danger btn-sm" disabled={busy} onClick={() => { setError(''); setModal({ mode: 'delete', device }); }}>حذف</button></> : null}</div>
           {pingResults[id(device)] ? <small role="status" aria-live="polite" style={{ color: pingResults[id(device)].error || !pingResults[id(device)].reachable ? 'var(--danger)' : '#67ddbd' }}>{pingResults[id(device)].error || <>{pingResults[id(device)].reachable ? 'استجاب' : 'لا توجد استجابة'}{pingResults[id(device)].roundTripMs !== null ? <> · <bdi>{pingResults[id(device)].lessThan ? '<' : ''}{pingResults[id(device)].roundTripMs} ms</bdi></> : null}<br />الحزم: <bdi>{pingResults[id(device)].receivedPackets}/{pingResults[id(device)].sentPackets}</bdi> · من خادم النظام</>}</small> : null}
         </td>
       </tr>)}</tbody>
     </table>{!visible.length ? <p className="device-empty">{!branchId ? 'اختر فرعاً أولاً.' : search ? 'لا توجد أجهزة مطابقة للبحث.' : 'لا توجد أجهزة ضمن هذا التصنيف. أضف الجهاز الأول من الزر أعلاه.'}</p> : null}</div>
-    {modal && modal.mode !== 'details' && typeof document !== 'undefined' ? createPortal(<div className="modal-backdrop" dir="rtl" onClick={() => { if (!busy) setModal(null); }}><form className="modal-panel" style={{ width: 'min(820px, calc(100vw - 24px))' }} role="dialog" aria-modal="true" aria-labelledby="network-device-modal-title" onSubmit={submit} onClick={(event) => event.stopPropagation()}>
+    {modal?.mode === 'qr' && <DeviceQrModal deviceId={id(modal.device)} canManage={canManage} onClose={() => setModal(null)} />}
+    {modal && modal.mode !== 'qr' && modal.mode !== 'details' && typeof document !== 'undefined' ? createPortal(<div className="modal-backdrop" dir="rtl" onClick={() => { if (!busy) setModal(null); }}><form className="modal-panel" style={{ width: 'min(820px, calc(100vw - 24px))' }} role="dialog" aria-modal="true" aria-labelledby="network-device-modal-title" onSubmit={submit} onClick={(event) => event.stopPropagation()}>
       <div className="modal-header"><h3 id="network-device-modal-title">{(modal.form?.deviceType || modal.device?.deviceType) === 'UPS' ? modal.mode === 'delete' ? 'حذف المنفذ' : modal.mode === 'edit' ? 'تعديل معلومات المنفذ' : 'إضافة منفذ' : modal.mode === 'delete' ? 'حذف الجهاز' : modal.mode === 'edit' ? 'تعديل معلومات الجهاز' : 'إضافة جهاز'}</h3><button type="button" className="modal-close" aria-label="إغلاق" disabled={busy} onClick={() => setModal(null)}>&times;</button></div>
       {modal.mode === 'delete' ? <p>هل تريد حذف الجهاز «{modal.device.name}»؟ ستحذف بيانات دخوله، وتبقى عناوين IP في خطة الشبكة دون ربطها بهذا الجهاز.</p> : <>
         {category === 'ALL' && ['CAMERA', 'NVR', 'UPS'].includes(modal.form.deviceType) ? <label style={{ display: 'grid', gap: 7, marginBottom: 14 }}>تصنيف الجهاز<select className="select" disabled={busy} value={modal.form.deviceType} onChange={(event) => setField('deviceType', event.target.value)}>{categories.map(([type, label]) => <option key={type} value={type}>{label}</option>)}</select></label> : null}

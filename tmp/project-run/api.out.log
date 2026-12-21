@@ -1,0 +1,407 @@
+
+> delta-plus-gamification@1.0.0 dev:api
+> npm --workspace apps/api run dev
+
+
+> delta-plus-api@1.0.0 dev
+> nodemon src/server.js
+
+[33m[nodemon] 3.1.14[39m
+[33m[nodemon] to restart at any time, enter `rs`[39m
+[33m[nodemon] watching path(s): *.*[39m
+[33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+[32m[nodemon] starting `node src/server.js`[39m
+✓ Connected to MongoDB
+✓ API running on port 4000
+[0mGET /api/health [32m200[0m 3.865 ms - 42[0m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[0mGET /api/health [32m200[0m 14.454 ms - 42[0m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[0mGET /api/health [32m200[0m 15.776 ms - 42[0m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[0mPOST /api/auth/login [32m200[0m 521.031 ms - 7620[0m
+[32m[nodemon] restarting due to changes...[39m
+[0mGET /api/notifications/vapid-public-key [36m304[0m 3.155 ms - -[0m
+[0mGET /api/auth/me [32m200[0m 262.231 ms - 7684[0m
+[0mGET /api/notifications/unread-count [32m200[0m 325.148 ms - 18[0m
+[0mGET /api/notifications/unread-count [32m200[0m 227.849 ms - 18[0m
+[0mGET /api/auth/me [32m200[0m 238.595 ms - 7684[0m
+[0mGET /api/auth/me [32m200[0m 323.676 ms - 7684[0m
+[0mPOST /api/notifications/push-subscribe [32m200[0m 137.883 ms - 72[0m
+[0mGET /uploads/1773250738007-239284511-WhatsApp-Image-2026-03-11-at-8.38.38-PM.jpeg [36m304[0m 27.381 ms - -[0m
+[0mGET /api/attendance/meta [32m200[0m 367.424 ms - 861[0m
+[0mGET /api/gamification/me [32m200[0m 911.862 ms - 219[0m
+[0mGET /api/auth/org-chart [32m200[0m 954.885 ms - 1474[0m
+[0mGET /api/gamification/me [32m200[0m 1917.412 ms - 219[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 2135.711 ms - 2678[0m
+[0mGET /api/attendance/meta [32m200[0m 1279.814 ms - 861[0m
+[0mGET /api/auth/org-chart [32m200[0m 1368.260 ms - 1474[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 83.986 ms - 2678[0m
+[0mGET /api/dashboard/summary [32m200[0m 2733.625 ms - 4104[0m
+[0mGET /api/dashboard/summary [32m200[0m 3043.077 ms - 4104[0m
+[0mGET /api/attendance/admin/sites [33m404[0m 31.558 ms - 62[0m
+[0mGET /api/attendance/admin/sites [33m404[0m 36.811 ms - 62[0m
+[0mGET /api/auth/me [32m200[0m 65.319 ms - 7684[0m
+[0mGET /api/attendance/admin/work-report?group=employee [33m404[0m 24.235 ms - 83[0m
+[0mGET /api/attendance/admin/work-report?group=employee [33m404[0m 23.656 ms - 83[0m
+[0mGET /api/auth/me [32m200[0m 59.880 ms - 7684[0m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[0mGET /api/attendance/meta [32m200[0m 164.995 ms - 861[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 224.480 ms - 9578[0m
+[0mGET /api/attendance/meta [32m200[0m 237.780 ms - 861[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 326.532 ms - 2678[0m
+[0mGET /api/auth/me [32m200[0m 306.502 ms - 7684[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 272.196 ms - 9578[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 172.838 ms - 2678[0m
+[0mGET /api/attendance/meta [32m200[0m 12.493 ms - 861[0m
+[0mGET /api/attendance/admin/work-report?group=employee [33m404[0m 21.236 ms - 83[0m
+[0mGET /api/attendance/admin/work-report?group=employee [33m404[0m 29.234 ms - 83[0m
+[0mGET /api/auth/me [32m200[0m 52.099 ms - 7684[0m
+[0mGET /api/attendance/admin/work-report?group=employee [33m404[0m 11.318 ms - 83[0m
+[0mGET /api/attendance/admin/sites [33m404[0m 18.863 ms - 62[0m
+[0mGET /api/attendance/admin/sites [33m404[0m 24.151 ms - 62[0m
+[0mGET /api/auth/me [32m200[0m 49.855 ms - 7684[0m
+[32m[nodemon] starting `node src/server.js`[39m
+✓ Connected to MongoDB
+✓ API running on port 4000
+[0mGET /api/notifications/vapid-public-key [36m304[0m 6.094 ms - -[0m
+[0mPOST /api/notifications/push-subscribe [32m200[0m 23.658 ms - 72[0m
+[0mGET /api/health [32m200[0m 0.679 ms - 42[0m
+[0mGET /api/attendance/admin/work-report?group=employee [32m200[0m 92.192 ms - 231[0m
+[0mGET /api/auth/me [32m200[0m 151.380 ms - 7715[0m
+[0mGET /api/attendance/admin/work-report?group=employee [32m200[0m 197.260 ms - 231[0m
+[0mGET /api/health [32m200[0m 0.483 ms - 42[0m
+[0mGET /api/attendance/admin/work-report [33m401[0m 2.149 ms - 37[0m
+[0mGET /api/attendance/admin/sites [33m401[0m 1.755 ms - 37[0m
+[0mGET /api/attendance/admin/work-report?from=2026-11-01&to=2026-11-20&group=employee [32m200[0m 38.191 ms - 231[0m
+[0mGET /api/auth/me [32m200[0m 36.297 ms - 7715[0m
+[0mGET /api/attendance/admin/sites [32m200[0m 116.335 ms - 3394[0m
+[0mGET /api/attendance/admin/sites [32m200[0m 106.121 ms - 3394[0m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/server.js`[39m
+✓ Connected to MongoDB
+✓ API running on port 4000
+[0mGET /api/notifications/vapid-public-key [36m304[0m 5.554 ms - -[0m
+[0mPOST /api/notifications/push-subscribe [32m200[0m 63.324 ms - 72[0m
+[0mGET /api/health [32m200[0m 0.998 ms - 42[0m
+[0mPATCH /api/attendance/admin/sites/headquarters [32m200[0m 228.611 ms - 389[0m
+[0mPATCH /api/attendance/admin/sites/headquarters [32m200[0m 39.701 ms - 389[0m
+[0mGET /api/attendance/meta [32m200[0m 51.007 ms - 280[0m
+[0mGET /api/attendance/meta [32m200[0m 85.347 ms - 280[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 175.604 ms - 2551[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 235.800 ms - 11532[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 106.072 ms - 11532[0m
+[0mGET /api/auth/me [32m200[0m 147.636 ms - 7715[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 251.534 ms - 2551[0m
+[0mPOST /api/attendance/location [32m200[0m 39.469 ms - 28[0m
+[0mGET /api/attendance/meta [32m200[0m 29.655 ms - 280[0m
+[0mPOST /api/attendance/location [32m200[0m 25.700 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 36.356 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 15.491 ms - 28[0m
+[0mGET /api/attendance/meta [32m200[0m 19.543 ms - 280[0m
+[0mPOST /api/attendance/location [32m200[0m 25.090 ms - 28[0m
+[0mGET /api/auth/me [32m200[0m 61.867 ms - 7715[0m
+[0mGET /api/attendance/admin/sites [32m200[0m 81.441 ms - 3453[0m
+[0mGET /api/attendance/admin/sites [32m200[0m 65.827 ms - 3453[0m
+[0mPOST /api/attendance/location [32m200[0m 21.915 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 31.349 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 32.179 ms - 28[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 89.257 ms - 11532[0m
+[0mGET /api/attendance/meta [32m200[0m 99.757 ms - 280[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 116.963 ms - 11532[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 158.396 ms - 2551[0m
+[0mGET /api/auth/me [32m200[0m 172.101 ms - 7715[0m
+[0mGET /api/attendance/meta [32m200[0m 59.252 ms - 280[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 63.547 ms - 2551[0m
+[0mPOST /api/attendance/location [32m200[0m 77.784 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 44.623 ms - 28[0m
+[0mGET /api/notifications/stream?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OWE0YjBhM2E3NGRhZWUxYTA5ZTRlNDAiLCJyb2xlIjoiR0VORVJBTF9NQU5BR0VSIiwibmFtZSI6Iti52YXYsSDYp9it2YXYryDZhdit2YHZiNi4IiwiZW1haWwiOiJhZG1pbkBkZWx0YXBsdXMubG9jYWwiLCJ3b3JrTWludXRlc1RvdGFsIjo5MzEwLCJzdiI6MiwiaWF0IjoxNzk1MTIzNDk1LCJleHAiOjE3OTUyMDk4OTV9.Elpk646m3Zl2P5ouU5SQv8IGO8DKrDtnILPz6uTkbvo [32m200[0m 14.684 ms - -[0m
+[0mPOST /api/auth/login [32m200[0m 179.690 ms - 7651[0m
+[0mGET /api/notifications/vapid-public-key [36m304[0m 0.750 ms - -[0m
+[0mGET /api/auth/me [32m200[0m 45.490 ms - 7715[0m
+[0mGET /api/notifications/unread-count [32m200[0m 47.353 ms - 18[0m
+[0mGET /api/notifications/unread-count [32m200[0m 51.247 ms - 18[0m
+[0mGET /api/auth/me [32m200[0m 69.584 ms - 7715[0m
+[0mGET /api/auth/me [32m200[0m 64.251 ms - 7715[0m
+[0mPOST /api/notifications/push-subscribe [32m200[0m 16.772 ms - 72[0m
+[0mGET /uploads/1773250738007-239284511-WhatsApp-Image-2026-03-11-at-8.38.38-PM.jpeg [36m304[0m 11.559 ms - -[0m
+[0mGET /api/attendance/meta [32m200[0m 104.983 ms - 280[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 143.878 ms - 2551[0m
+[0mGET /api/auth/org-chart [32m200[0m 163.933 ms - 1474[0m
+[0mGET /api/gamification/me [32m200[0m 173.179 ms - 219[0m
+[0mGET /api/attendance/meta [32m200[0m 53.698 ms - 280[0m
+[0mGET /api/auth/org-chart [32m200[0m 63.399 ms - 1474[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 68.683 ms - 2551[0m
+[0mGET /api/gamification/me [32m200[0m 150.903 ms - 219[0m
+[0mGET /api/dashboard/summary [32m200[0m 329.016 ms - 4104[0m
+[0mGET /api/dashboard/summary [32m200[0m 359.936 ms - 4104[0m
+[0mPOST /api/attendance/location [32m200[0m 39.838 ms - 28[0m
+[0mGET /api/attendance/meta [32m200[0m 46.487 ms - 280[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 59.118 ms - 11532[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 103.271 ms - 2551[0m
+[0mGET /api/auth/me [32m200[0m 106.326 ms - 7715[0m
+[0mGET /api/attendance/meta [32m200[0m 72.403 ms - 280[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 82.182 ms - 11532[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 103.176 ms - 2551[0m
+[0mPOST /api/attendance/location [32m200[0m 27.877 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 31.018 ms - 28[0m
+[0mPOST /api/attendance/check-in [32m201[0m 200.971 ms - 1414[0m
+[0mGET /api/attendance/meta [32m200[0m 28.363 ms - 1891[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 38.649 ms - 12343[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 78.428 ms - 3534[0m
+[0mPOST /api/attendance/location [32m200[0m 15.062 ms - 19[0m
+[0mGET /api/attendance/meta [32m200[0m 16.616 ms - 1891[0m
+[0mPOST /api/attendance/location [32m200[0m 10.058 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 14.940 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 26.019 ms - 19[0m
+[0mPOST /api/attendance/check-out [32m200[0m 58.180 ms - 1715[0m
+[0mGET /api/attendance/meta [32m200[0m 29.047 ms - 1255[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 34.623 ms - 12482[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 46.793 ms - 3785[0m
+[0mGET /api/attendance/meta [32m200[0m 27.083 ms - 1255[0m
+[0mPOST /api/attendance/location [32m200[0m 12.392 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 21.129 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 35.545 ms - 28[0m
+[0mGET /api/attendance/meta [32m200[0m 29.886 ms - 1255[0m
+[0mPOST /api/attendance/location [32m200[0m 30.369 ms - 28[0m
+[0mGET /api/auth/me [32m200[0m 58.905 ms - 7698[0m
+[0mGET /api/attendance/admin/sites [32m200[0m 81.753 ms - 3453[0m
+[0mGET /api/attendance/admin/sites [32m200[0m 75.325 ms - 3453[0m
+[0mPOST /api/attendance/location [32m200[0m 24.789 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 28.810 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 19.101 ms - 28[0m
+[0mPOST /api/attendance/admin/sites/resolve-map-pin [33m422[0m 329.542 ms - 166[0m
+[0mPOST /api/attendance/location [32m200[0m 32.431 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 38.964 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 19.344 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 16.113 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 13.046 ms - 28[0m
+[0mPOST /api/attendance/admin/sites/resolve-map-pin [33m422[0m 26.119 ms - 166[0m
+[0mPOST /api/attendance/location [32m200[0m 27.353 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 20.970 ms - 28[0m
+[0mPATCH /api/attendance/admin/sites/headquarters [32m200[0m 51.839 ms - 389[0m
+[0mPOST /api/attendance/location [32m200[0m 31.301 ms - 28[0m
+[0mGET /api/attendance/meta [32m200[0m 51.790 ms - 1255[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 64.866 ms - 12482[0m
+[0mGET /api/attendance/meta [32m200[0m 70.434 ms - 1255[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 79.795 ms - 12482[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 117.590 ms - 3785[0m
+[0mGET /api/auth/me [32m200[0m 101.648 ms - 7698[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 69.868 ms - 3785[0m
+[0mPOST /api/attendance/location [32m200[0m 24.354 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 24.529 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 25.286 ms - 28[0m
+[0mGET /api/attendance/meta [32m200[0m 21.914 ms - 1255[0m
+[0mPOST /api/attendance/location [32m200[0m 37.739 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 32.369 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 29.453 ms - 28[0m
+[0mGET /api/attendance/meta [32m200[0m 29.574 ms - 1255[0m
+[0mGET /api/auth/me [32m200[0m 41.206 ms - 7698[0m
+[0mGET /api/attendance/admin/sites [32m200[0m 57.876 ms - 3453[0m
+[0mGET /api/attendance/admin/sites [32m200[0m 54.884 ms - 3453[0m
+[0mPOST /api/attendance/location [32m200[0m 42.176 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 18.847 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 31.172 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 32.210 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 37.551 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 26.324 ms - 28[0m
+[0mPOST /api/attendance/admin/sites/resolve-map-pin [33m422[0m 25.417 ms - 166[0m
+[0mPOST /api/attendance/location [32m200[0m 23.188 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 11.839 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 26.858 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 20.192 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 21.764 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 14.682 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 11.451 ms - 28[0m
+[0mPOST /api/attendance/admin/sites/resolve-map-pin [33m422[0m 29.000 ms - 166[0m
+[0mPOST /api/attendance/admin/sites/resolve-map-pin [33m422[0m 18.703 ms - 166[0m
+[0mPOST /api/attendance/location [32m200[0m 26.053 ms - 28[0m
+[0mPATCH /api/attendance/admin/sites/headquarters [32m200[0m 53.382 ms - 389[0m
+[0mPOST /api/attendance/location [32m200[0m 25.912 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 30.965 ms - 28[0m
+[0mGET /api/attendance/meta [32m200[0m 60.509 ms - 1255[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 86.554 ms - 12482[0m
+[0mGET /api/attendance/meta [32m200[0m 93.713 ms - 1255[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 131.150 ms - 3785[0m
+[0mGET /api/auth/me [32m200[0m 117.045 ms - 7698[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 93.189 ms - 12482[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 88.957 ms - 3785[0m
+[0mPOST /api/attendance/location [32m200[0m 35.148 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 30.022 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 48.070 ms - 28[0m
+[0mGET /api/auth/me [32m200[0m 38.576 ms - 7698[0m
+[0mGET /api/attendance/admin/sites [32m200[0m 51.094 ms - 3453[0m
+[0mGET /api/attendance/admin/sites [32m200[0m 52.447 ms - 3453[0m
+[0mPOST /api/attendance/location [32m200[0m 34.229 ms - 28[0m
+[0mGET /api/attendance/meta [32m200[0m 43.668 ms - 1255[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 52.499 ms - 12482[0m
+[0mGET /api/attendance/meta [32m200[0m 73.264 ms - 1255[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 82.279 ms - 12482[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 112.168 ms - 3785[0m
+[0mGET /api/auth/me [32m200[0m 116.793 ms - 7698[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 85.521 ms - 3785[0m
+[0mPOST /api/attendance/location [32m200[0m 24.707 ms - 28[0m
+[0mPOST /api/attendance/check-in [32m201[0m 69.192 ms - 1402[0m
+[0mGET /api/attendance/meta [32m200[0m 42.985 ms - 2853[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 54.224 ms - 13287[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 73.005 ms - 4473[0m
+[0mPOST /api/attendance/location [32m200[0m 8.403 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 20.816 ms - 19[0m
+[0mGET /api/attendance/meta [32m200[0m 36.829 ms - 2853[0m
+[0mPOST /api/attendance/location [32m200[0m 19.030 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 11.399 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 10.992 ms - 19[0m
+[0mGET /api/attendance/meta [32m200[0m 18.101 ms - 2853[0m
+[0mPOST /api/attendance/location [32m200[0m 21.988 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 16.910 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 21.203 ms - 19[0m
+[0mGET /api/attendance/meta [32m200[0m 22.202 ms - 2853[0m
+[0mGET /api/attendance/admin/work-report?group=employee [32m200[0m 73.527 ms - 1569[0m
+[0mGET /api/attendance/admin/work-report?group=employee [32m200[0m 82.016 ms - 1536[0m
+[0mGET /api/auth/me [32m200[0m 76.991 ms - 7698[0m
+[0mPOST /api/attendance/location [32m200[0m 19.646 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 28.992 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 18.690 ms - 19[0m
+[0mGET /api/auth/me [32m200[0m 26.135 ms - 7698[0m
+[0mGET /api/attendance/admin/sites [32m200[0m 37.579 ms - 3453[0m
+[0mGET /api/attendance/admin/sites [32m200[0m 37.865 ms - 3453[0m
+[0mPOST /api/attendance/location [32m200[0m 9.326 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 15.788 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 13.031 ms - 19[0m
+[0mGET /api/auth/me [32m200[0m 60.926 ms - 7698[0m
+[0mGET /api/attendance/admin/work-report?group=employee [32m200[0m 61.127 ms - 1569[0m
+[0mGET /api/attendance/admin/work-report?group=employee [32m200[0m 48.851 ms - 1569[0m
+[0mPOST /api/attendance/location [32m200[0m 17.040 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 14.596 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 20.136 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 15.758 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 15.659 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 79.040 ms - 19[0m
+[0mGET /api/attendance/meta [32m200[0m 63.924 ms - 2853[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 104.953 ms - 13287[0m
+[0mGET /api/attendance/meta [32m200[0m 120.219 ms - 2853[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 125.577 ms - 13287[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 163.241 ms - 4473[0m
+[0mGET /api/auth/me [32m200[0m 164.241 ms - 7698[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 133.013 ms - 4473[0m
+[0mPOST /api/attendance/location [32m200[0m 23.040 ms - 19[0m
+[0mPOST /api/attendance/location [32m200[0m 20.016 ms - 19[0m
+[0mGET /api/attendance/meta [32m200[0m 22.378 ms - 2853[0m
+[0mPOST /api/attendance/location [32m200[0m 18.148 ms - 19[0m
+[0mPOST /api/attendance/check-out [32m200[0m 124.526 ms - 1722[0m
+[0mPOST /api/attendance/location [32m200[0m 174.233 ms - 19[0m
+[0mGET /api/attendance/meta [32m200[0m 35.854 ms - 2212[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 47.444 ms - 13443[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 61.301 ms - 4733[0m
+[0mPOST /api/attendance/location [32m200[0m 13.527 ms - 28[0m
+[0mGET /api/attendance/meta [32m200[0m 13.874 ms - 2212[0m
+[0mPOST /api/attendance/location [32m200[0m 24.178 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 14.617 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 20.711 ms - 28[0m
+[0mGET /api/attendance/meta [32m200[0m 29.652 ms - 2212[0m
+[0mPOST /api/attendance/location [32m200[0m 27.366 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 31.509 ms - 28[0m
+[0mGET /api/attendance/meta [32m200[0m 21.962 ms - 2212[0m
+[0mPOST /api/attendance/location [32m200[0m 31.208 ms - 28[0m
+[0mPOST /api/attendance/location [32m200[0m 34.818 ms - 28[0m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[0mGET /api/notifications/stream?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2OWE0YjBhM2E3NGRhZWUxYTA5ZTRlNDAiLCJyb2xlIjoiR0VORVJBTF9NQU5BR0VSIiwibmFtZSI6Iti52YXYsSDYp9it2YXYryDZhdit2YHZiNi4IiwiZW1haWwiOiJhZG1pbkBkZWx0YXBsdXMubG9jYWwiLCJ3b3JrTWludXRlc1RvdGFsIjo5MzU4LjAwNzEzMzMzMzMzMywic3YiOjIsImlhdCI6MTc5NTEyNDQ4MSwiZXhwIjoxNzk1MjEwODgxfQ.Da9e1NNzvJgiv_Tg80_jotIOniw30bHjG1HO5h5dEHo [32m200[0m 12.232 ms - -[0m
+[0mGET /api/auth/me [32m200[0m 34.818 ms - 7715[0m
+[0mGET /api/auth/me [32m200[0m 37.030 ms - 7715[0m
+[0mGET /api/attendance/meta [32m200[0m 34.768 ms - 2212[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 52.297 ms - 13443[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 121.136 ms - 4733[0m
+[0mGET /api/attendance/meta [32m200[0m 108.989 ms - 2212[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 126.245 ms - 13443[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 154.363 ms - 4733[0m
+[0mGET /uploads/1773250738007-239284511-WhatsApp-Image-2026-03-11-at-8.38.38-PM.jpeg [36m304[0m 17.546 ms - -[0m
+[32m[nodemon] starting `node src/server.js`[39m
+✓ Connected to MongoDB
+✓ API running on port 4000
+[0mGET /api/health [32m200[0m 14.396 ms - 42[0m
+[0mPOST /api/attendance/check-in [32m201[0m 174.473 ms - 1232[0m
+[0mGET /api/attendance/meta [32m200[0m 35.559 ms - 3061[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 50.594 ms - 11793[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 131.391 ms - 4866[0m
+[0mPOST /api/attendance/check-out [32m200[0m 111.536 ms - 1468[0m
+[0mGET /api/attendance/meta [32m200[0m 27.676 ms - 2526[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 34.653 ms - 11884[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 57.547 ms - 5054[0m
+[0mPOST /api/attendance/check-in [32m201[0m 121.542 ms - 1232[0m
+[0mGET /api/attendance/meta [32m200[0m 42.358 ms - 3790[0m
+[0mGET /api/attendance/history?limit=20 [32m200[0m 51.105 ms - 12522[0m
+[0mGET /api/attendance/admin/overview [32m200[0m 61.602 ms - 5595[0m
