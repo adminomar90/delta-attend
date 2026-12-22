@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import QRCode from 'qrcode';
 import sharp from 'sharp';
-import { labelGeometry } from '../../../shared/deviceLabels.mjs';
+import { labelGeometry, portableCalibration } from '../../../shared/deviceLabels.mjs';
 import { deviceIcon } from '../src/infrastructure/reports/deviceIcon.js';
 import { renderDeviceLabel } from '../src/infrastructure/reports/deviceLabel.js';
 
@@ -57,7 +57,7 @@ test('thermal labels have distinct icons and preserve every QR pixel including t
       }),
       data,
     );
-    const icon = await crop({ left: 528, top: 248, width: 124, height: 162 });
+    const icon = await crop({ left: 528, top: 222, width: 116, height: 147 });
     assert.ok(icon.includes(0) && icon.every((pixel) => pixel === 0 || pixel === 255));
     icons.add(icon.toString('base64'));
   }
@@ -80,9 +80,9 @@ test('all three thermal sizes produce a single exact-size PDF and a monochrome p
     const pixel = (x, y) =>
       data[(48 + Math.round(y * fit)) * info.width + Math.round(width * 12 * (1 - fit) + x * fit)];
     const center = (info.width + split) / 2;
-    for (const y of [50, 350, 668]) assert.equal(pixel(split, y), 0);
-    for (const y of [438, 563, 672]) assert.equal(pixel(center, y), 0);
-    for (const y of [430, 448, 552, 681]) assert.equal(pixel(center, y), 255);
+    for (const y of [50, 350, 595]) assert.equal(pixel(split, y), 0);
+    for (const y of [378, 489, 600]) assert.equal(pixel(center, y), 0);
+    for (const y of [370, 386, 480, 609]) assert.equal(pixel(center, y), 255);
     const sheets = [
       ...Buffer.from(pdf, 'base64')
         .toString('latin1')
@@ -96,6 +96,39 @@ test('all three thermal sizes produce a single exact-size PDF and a monochrome p
       assert.ok(Math.abs((Number(sheets[0][idx]) * 25.4) / 72 - mm) < 0.001);
   }
   await assert.rejects(renderDeviceLabel(device, url, 55), RangeError);
+});
+
+test('router ID and full frame stay clear of the bottom and right edges on portable rolls', async () => {
+  for (const width of [40, 50, 60])
+    for (const calibration of [undefined, portableCalibration]) {
+      const { png } = await renderDeviceLabel(
+        { deviceType: 'ROUTER', shortId: 'DP-002' },
+        'https://example.org/d/0123456789abcdef0123456789abcdef',
+        width,
+        calibration,
+      );
+      const { data, info } = await sharp(Buffer.from(png, 'base64'))
+        .resize(width * 8)
+        .threshold(160)
+        .greyscale()
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      const { ratio, left, top } = labelGeometry(width, calibration);
+      const start = Math.ceil((left + (506 + (width - 40) * 10 + 15) * ratio) / 3);
+      const bottom = Math.round((top + 600 * ratio) / 3);
+      const row = (y) => data.subarray(y * info.width + start, (y + 1) * info.width);
+      const margin = calibration ? 7 : 6;
+      assert.ok(row(bottom).filter((v) => v === 0).length > 60);
+      assert.ok(row(bottom - 15).includes(0));
+      for (let y = 0; y < info.height; y++) {
+        assert.ok(
+          !row(y)
+            .subarray(-4 * 8)
+            .includes(0),
+        );
+        if (y >= info.height - margin * 8) assert.ok(!row(y).includes(0));
+      }
+    }
 });
 
 test('calibration keeps every black dot at least 2 mm inside the paper without cropping or rescaling during translation', async () => {

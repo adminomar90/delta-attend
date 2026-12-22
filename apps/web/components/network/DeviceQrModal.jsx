@@ -9,6 +9,7 @@ import {
   labelHeight,
   safetyMm,
   defaultCalibration,
+  portableCalibration,
   labelGeometry,
 } from '../../../../shared/deviceLabels.mjs';
 
@@ -166,7 +167,9 @@ export default function DeviceQrModal({ deviceId, canManage, onClose }) {
     const next =
       name === 'reset'
         ? defaultCalibration
-        : labelGeometry(width, { ...calibration, [name]: value }).calibration;
+        : name === 'portable'
+          ? portableCalibration
+          : labelGeometry(width, { ...calibration, [name]: value }).calibration;
     request.current++;
     setBusy(true);
     setError('');
@@ -224,6 +227,10 @@ export default function DeviceQrModal({ deviceId, canManage, onClose }) {
               معايرة الطباعة · <bdi>{calibration.scale}%</bdi>
             </summary>
             <div style={{ display: 'grid', gap: 10, marginTop: 12 }}>
+              <button type="button" className="btn btn-soft btn-sm" onClick={() => adjust('portable')}>
+                تعويض القصّ لطابعة T50M Pro
+              </button>
+              <small>إعداد مقترح بحجم 96٪، يحرّك التصميم 0.9 ملم للأعلى و0.6 ملم لليسار.</small>
               <Adjustment
                 name="scale"
                 label="حجم التصميم"
@@ -338,7 +345,10 @@ export default function DeviceQrModal({ deviceId, canManage, onClose }) {
             </div>
             <p style={{ fontSize: 13, marginTop: 10 }}>
               للطابعة المحمولة، احفظ الصورة واستوردها في تطبيق الطابعة على ملصق بقياس{' '}
-              <bdi>{label.width} × {labelHeight} mm</bdi> مع الحفاظ على الصورة كاملة دون قص الحواف البيضاء.
+              <bdi>
+                {label.width} × {labelHeight} mm
+              </bdi>{' '}
+              مع الحفاظ على الصورة كاملة دون قص الحواف البيضاء.
             </p>
           </>
         )}

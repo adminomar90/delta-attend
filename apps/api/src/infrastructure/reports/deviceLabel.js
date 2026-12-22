@@ -52,17 +52,19 @@ export async function renderDeviceLabel(device, url, widthMm = 40, calibration) 
   if (!/^DP-\d{3,}$/.test(device.shortId)) throw new Error('Missing device short ID');
   const split = 506 + (widthMm - 40) * 10;
   const qrBox = Math.floor((split - 10) * ratio);
-  const center = (width + split) / 2;
-  const rightWidth = width - split - 60;
+  // Leave extra feed clearance below the ID and a wider gutter at the trailing edge.
+  const rightEdge = width - 50;
+  const center = (rightEdge + split + 30) / 2;
+  const rightWidth = rightEdge - split - 30;
   const type = labelDeviceType(device);
   const stacked = type === 'SWITCH';
   const iconWidth = stacked
-    ? Math.min(504, Math.round(rightWidth * 0.82))
-    : Math.round(Math.min(type === 'CAMERA' ? 228 : 174, rightWidth * 0.36));
+    ? Math.min(432, Math.round(rightWidth * 0.82))
+    : Math.round(Math.min(type === 'CAMERA' ? 184 : 142, rightWidth * 0.36));
   const iconHeight = Math.round(iconWidth * (stacked ? 1 / 6 : type === 'CAMERA' ? 0.75 : 1));
   const captionWidth = stacked ? rightWidth : rightWidth - iconWidth - 18;
-  const logoWidth = Math.round(rightWidth * 0.96);
-  const badgeWidth = Math.round(rightWidth * 0.8);
+  const logoWidth = Math.round(Math.min(552, rightWidth * 0.96));
+  const badgeWidth = Math.round(rightWidth * 0.87);
   const modules = QRCode.create(url, { errorCorrectionLevel: 'M' }).modules.size;
   // Render whole modules at the final resolution, with a four-module quiet zone.
   const qrCenter = Math.round((split * ratio) / 2);
@@ -80,19 +82,19 @@ export async function renderDeviceLabel(device, url, widthMm = 40, calibration) 
     .toBuffer();
   const rules =
     Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="720" fill="none" stroke="black" stroke-width="8">
-    <path d="M${split} 48V672 M${split + 30} 438H${width - 30}"/>
-    <rect x="${center - badgeWidth / 2}" y="563" width="${badgeWidth}" height="109" rx="23"/>
+    <path d="M${split} 40V600 M${split + 30} 378H${rightEdge}"/>
+    <rect x="${center - badgeWidth / 2}" y="489" width="${badgeWidth}" height="111" rx="23"/>
   </svg>`);
   const caption = captions[type].toUpperCase();
   const lines = caption.length >= 10 ? caption.split(' ') : [caption];
   const layers = [
     { input: rules, left: 0, top: 0 },
-    { input: wordmark, left: Math.round(center - logoWidth / 2), top: Math.round(100 - logoWidth * 0.079) },
-    await textLayer('Managed by Delta Plus', 90, rightWidth, 61, center, 187, false),
+    { input: wordmark, left: Math.round(center - logoWidth / 2), top: Math.round(80 - logoWidth * 0.079) },
+    await textLayer('Managed by Delta Plus', 90, rightWidth, 53, center, 164, false),
     {
       input: deviceIcon(device, iconWidth),
       left: stacked ? Math.round(center - iconWidth / 2) : split + 30,
-      top: Math.round((stacked ? 273 : 325) - iconHeight / 2),
+      top: Math.round((stacked ? 237 : 284) - iconHeight / 2),
     },
     ...(await Promise.all(
       lines.map((line, index) =>
@@ -100,14 +102,14 @@ export async function renderDeviceLabel(device, url, widthMm = 40, calibration) 
           line,
           125,
           captionWidth,
-          lines.length > 1 ? 63 : stacked ? 82 : 104,
-          stacked ? center : width - 30 - captionWidth / 2,
-          stacked ? 373 : 325 + (index - (lines.length - 1) / 2) * 78,
+          lines.length > 1 ? 61 : stacked ? 73 : 104,
+          stacked ? center : rightEdge - captionWidth / 2,
+          stacked ? 324 : 284 + (index - (lines.length - 1) / 2) * 76,
         ),
       ),
     )),
-    await textLayer('امسح لطلب الصيانة', 130, rightWidth - 8, 81, center, 500),
-    await textLayer(device.shortId, 121, badgeWidth - 44, 72, center, 617),
+    await textLayer('امسح لطلب الصيانة', 130, rightWidth - 8, 78, center, 433),
+    await textLayer(device.shortId, 121, badgeWidth - 40, 76, center, 544),
   ];
   const original = await sharp({ create: { width, height: pageHeight, channels: 3, background: 'white' } })
     .composite(layers)

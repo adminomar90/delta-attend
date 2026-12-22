@@ -4,6 +4,9 @@ export const safetyMm = 2;
 export const dotsPerMm = 24;
 export const defaultCalibration = Object.freeze({ scale: 100, offsetX: 0, offsetY: 0 });
 
+// Optional compensation for bottom/right clipping on the portable roll.
+export const portableCalibration = Object.freeze({ scale: 96, offsetX: -0.6, offsetY: -0.9 });
+
 // The artwork already contains at least 1 mm of clear space inside its original
 // frame on each edge. Only that known whitespace can enter the safety margin.
 const insetMm = 1;
