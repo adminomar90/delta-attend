@@ -1,5 +1,6 @@
 'use client';
 
+import PublicMaintenance from '../../../components/maintenance/PublicMaintenance';
 import { useEffect, useState } from 'react';
 import { companyContact as company } from '../../../../../shared/companyContact.mjs';
 import { getApiUrl } from '../../../lib/api';
@@ -56,6 +57,7 @@ export default function DeviceVerification({ token }) {
       <div className="digital-id-body">
         <h1>خدمات أجهزة دلتا بلص</h1>
         <p role="status" className={`digital-id-status digital-id-status-${['denied', 'invalid'].includes(status) ? 'invalid' : 'neutral'}`}>{messages[status]}</p>
+        {['guest', 'denied'].includes(status) && <PublicMaintenance key={token} token={token} />}
         {status === 'guest' && <a className="digital-id-link digital-id-link-call" href={`/login?next=${encodeURIComponent('/d/' + token)}`}>الدخول إلى معلومات الجهاز</a>}
         {status === 'error' && <button className="digital-id-link" onClick={() => window.location.reload()}>إعادة المحاولة</button>}
         <footer className="digital-id-company">

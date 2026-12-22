@@ -45,6 +45,7 @@ import {
   uploadNetworkAttachments,
 } from '../controllers/networkDocsController.js';
 import { requireAuth, requireCurrentAuth } from '../middlewares/authMiddleware.js';
+import { DeviceType } from '../../application/services/networkDocsService.js';
 import { verifyDeviceQr, resolveDeviceQr, deviceLabel, changeDeviceQr } from '../controllers/deviceQrController.js';
 import {
   canApproveNetworkBaseline,
@@ -113,7 +114,7 @@ networkDocsRoutes.post('/branches/:branchId/recorders/import-preview', canManage
 networkDocsRoutes.post('/branches/:branchId/recorders/import', canManageNetworkDevices, recorderExcel, uploadImportFileMiddleware.single('file'), importNetworkCamerasExcel);
 const deviceExcel = (req, res, next) => {
   const type = String(req.params.deviceType || '').toUpperCase();
-  if (!['CAMERA', 'NVR', 'SWITCH', 'ROUTER', 'FIREWALL', 'ACCESS_POINT', 'IP_PBX', 'PRINTER', 'SERVER', 'UPS', 'OTHER'].includes(type)) return res.status(400).json({ message: 'نوع الجهاز غير صالح' });
+  if (!Object.values(DeviceType).includes(type)) return res.status(400).json({ message: 'نوع الجهاز غير صالح' });
   req.networkExcelType = type; next();
 };
 networkDocsRoutes.get('/branches/:branchId/device-excel/:deviceType/excel', requireAnyPermission(Permission.MANAGE_NETWORK_DEVICES, Permission.EXPORT_NETWORK_REPORTS), deviceExcel, exportNetworkCamerasExcel);

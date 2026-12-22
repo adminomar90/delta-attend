@@ -42,7 +42,7 @@ export const deviceLabel = asyncHandler(async (req, res) => {
   // Concurrent first previews must all print the same token, even on legacy records.
   await Device.updateOne({ _id: id, qrToken: { $exists: false } },
     { $set: { qrToken: newToken() } }, { timestamps: false });
-  const device = await Device.findById(id).select('name +qrToken').lean();
+  const device = await Device.findById(id).select('name deviceType connectedDeviceType +qrToken').lean();
   if (!device) throw missing();
   if (!device.qrToken) return res.json({ active: false });
   const url = `${origin}/d/${device.qrToken}`;

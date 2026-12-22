@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import PDFDocument from 'pdfkit';
 import QRCode from 'qrcode';
 import sharp from 'sharp';
+import { deviceIcon } from './deviceIcon.js';
 
 const logo = fileURLToPath(new URL('../../../../web/public/brand/delta-wordmark-transparent.png', import.meta.url));
 const fontfile = fileURLToPath(new URL('./fonts/arialbd.ttf', import.meta.url));
@@ -24,10 +25,13 @@ export async function renderDeviceLabel(device, url) {
   const wordmark = await sharp(logo).ensureAlpha().extractChannel('alpha').negate().resize(337).png().toBuffer();
   const name = Array.from(device.name.replace(/\s+/g, ' ').trim());
   const caption = name.length > 60 ? name.slice(0, 59).join('') + '…' : name.join('');
+  const title = await textLayer(caption || 'DELTA+', 58, 344, 256, 762, 437);
+  title.top = Math.min(title.top, 348);
   const layers = [
     { input: qr, left: Math.floor(300 - side / 2), top: Math.floor(300 - side / 2) },
-    { input: wordmark, left: 586, top: 94 },
-    await textLayer(caption || 'DELTA+', 58, 344, 348, 754, 377),
+    { input: wordmark, left: 594, top: 62 },
+    { input: deviceIcon(device), left: 690, top: 143 },
+    title,
     await textLayer('ID  ' + String(device._id).toUpperCase(), 48, 892, 76, 480, 632),
   ];
   const image = await sharp({ create: { width: 960, height: 720, channels: 3, background: 'white' } })

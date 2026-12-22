@@ -302,6 +302,7 @@ export default function MaintenancePlansPage() {
 
       <section className="card section maintenance-hero">
         <div className="action-row">
+          {hasPermission(currentUser, Permission.REGISTER_MAINTENANCE_VISITS) && <a className="btn btn-primary" href="/maintenance-plans/requests">طلبات الصيانة</a>}
           {canCreate ? (
             <button type="button" className="btn btn-primary" onClick={openCreatePlan}>
               إضافة صيانة دورية

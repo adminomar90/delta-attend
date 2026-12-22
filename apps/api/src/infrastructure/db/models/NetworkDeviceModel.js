@@ -90,6 +90,8 @@ const networkDeviceSchema = new mongoose.Schema(
       default: '',
       trim: true,
     },
+    maintenanceProject: { type: mongoose.Schema.Types.ObjectId, ref: 'Project', default: null },
+    warrantyUntil: { type: Date, default: null },
     installedAt: {
       type: Date,
       default: null,

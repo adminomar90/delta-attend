@@ -1,4 +1,5 @@
-﻿import bcrypt from 'bcryptjs';
+﻿import { startMaintenanceScheduler } from './maintenance/workflow.js';
+import bcrypt from 'bcryptjs';
 import { app } from './app.js';
 import { connectDatabase } from './config/db.js';
 import { env } from './config/env.js';
@@ -38,6 +39,7 @@ const start = async () => {
       await ensureSuperAdmin();
       await TaskModel.init();
       startTicketScheduler();
+      startMaintenanceScheduler();
     } catch (dbError) {
       console.warn('\u26a0 MongoDB connection failed. Running in development mode without database.');
       console.warn('  Install MongoDB or set MONGO_URI environment variable.');

@@ -333,6 +333,7 @@ export default function NotificationsPage() {
                 ) : null}
                 <small style={{ color: 'var(--text-soft)' }}>{new Date(item.createdAt).toLocaleString('ar-IQ', { timeZone: 'Asia/Baghdad' })}</small>
               </div>
+              {item.metadata?.maintenanceTicket && <a className="btn btn-soft btn-sm" href={'/maintenance-plans/requests/' + item.metadata.maintenanceTicket}>فتح طلب الصيانة</a>}
               {!item.readAt ? (
                 <button className="btn btn-soft btn-sm" onClick={() => markRead(item._id)}>تعليم كمقروء</button>
               ) : null}

@@ -1,4 +1,5 @@
-﻿import { Router } from 'express';
+﻿import maintenanceTickets from '../../maintenance/routes.js';
+import { Router } from 'express';
 import authRoutes from './authRoutes.js';
 import dashboardRoutes from './dashboardRoutes.js';
 import tasksRoutes from './tasksRoutes.js';
@@ -45,6 +46,7 @@ router.use('/approval-history', approvalHistoryRoutes);
 router.use('/financial-disbursements', financialDisbursementsRoutes);
 router.use('/customer-receipts', customerReceiptsRoutes);
 router.use('/maintenance-reports', maintenanceReportsRoutes);
+router.use('/maintenance-tickets', maintenanceTickets);
 router.use('/maintenance-plans', maintenancePlansRoutes);
 router.use('/daily-work-plans', dailyWorkPlansRoutes);
 router.use('/customers', customersRoutes);

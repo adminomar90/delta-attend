@@ -12,6 +12,7 @@ import { Permission, hasAnyPermission } from '../lib/permissions';
 import { custodyLoginUrl } from '../lib/custodyWhatsapp.mjs';
 
 const titleByPath = {
+  '/maintenance-plans/requests': { title: 'طلبات الصيانة', subtitle: 'متابعة الأعطال والزيارات وقياس أداء الخدمة' },
   '/financial-disbursements/analysis': { title: 'التحليل المالي', subtitle: 'تحليل الفواتير والصرفيات ومؤشرات الإنفاق' },
   '/customer-quotes': { title: 'عروض الأسعار', subtitle: 'عروض منتجات المخزن وخدمات التركيب والبرمجة للزبائن' },
   '/employee-badges': { title: 'هويات الموظفين', subtitle: 'إصدار وطباعة بطاقات التعريف للموظفين المسجّلين' },
