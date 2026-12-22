@@ -1,0 +1,446 @@
+⨯ ./apps/web/app/d/[token]/DeviceVerification.jsx:3:1
+Module not found: Can't resolve '../../../components/maintenance/PublicMaintenance'
+[0m [90m 1 |[39m [32m'use client'[39m[33m;[39m
+ [90m 2 |[39m
+[31m[1m>[22m[39m[90m 3 |[39m [36mimport[39m [33mPublicMaintenance[39m [36mfrom[39m [32m'../../../components/maintenance/PublicMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 4 |[39m [36mimport[39m { useEffect[33m,[39m useState } [36mfrom[39m [32m'react'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { companyContact [36mas[39m company } [36mfrom[39m [32m'../../../../../shared/companyContact.mjs'[39m[33m;[39m
+ [90m 6 |[39m [36mimport[39m { getApiUrl } [36mfrom[39m [32m'../../../lib/api'[39m[33m;[39m[0m
+
+
+
+Import trace:
+  Server Component:
+    ./apps/web/app/d/[token]/DeviceVerification.jsx
+    ./apps/web/app/d/[token]/page.jsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/app/d/[token]/DeviceVerification.jsx:3:1
+Module not found: Can't resolve '../../../components/maintenance/PublicMaintenance'
+[0m [90m 1 |[39m [32m'use client'[39m[33m;[39m
+ [90m 2 |[39m
+[31m[1m>[22m[39m[90m 3 |[39m [36mimport[39m [33mPublicMaintenance[39m [36mfrom[39m [32m'../../../components/maintenance/PublicMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 4 |[39m [36mimport[39m { useEffect[33m,[39m useState } [36mfrom[39m [32m'react'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { companyContact [36mas[39m company } [36mfrom[39m [32m'../../../../../shared/companyContact.mjs'[39m[33m;[39m
+ [90m 6 |[39m [36mimport[39m { getApiUrl } [36mfrom[39m [32m'../../../lib/api'[39m[33m;[39m[0m
+
+
+
+Import trace:
+  Server Component:
+    ./apps/web/app/d/[token]/DeviceVerification.jsx
+    ./apps/web/app/d/[token]/page.jsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/app/d/[token]/DeviceVerification.jsx:3:1
+Module not found: Can't resolve '../../../components/maintenance/PublicMaintenance'
+[0m [90m 1 |[39m [32m'use client'[39m[33m;[39m
+ [90m 2 |[39m
+[31m[1m>[22m[39m[90m 3 |[39m [36mimport[39m [33mPublicMaintenance[39m [36mfrom[39m [32m'../../../components/maintenance/PublicMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 4 |[39m [36mimport[39m { useEffect[33m,[39m useState } [36mfrom[39m [32m'react'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { companyContact [36mas[39m company } [36mfrom[39m [32m'../../../../../shared/companyContact.mjs'[39m[33m;[39m
+ [90m 6 |[39m [36mimport[39m { getApiUrl } [36mfrom[39m [32m'../../../lib/api'[39m[33m;[39m[0m
+
+
+
+Import trace:
+  Server Component:
+    ./apps/web/app/d/[token]/DeviceVerification.jsx
+    ./apps/web/app/d/[token]/page.jsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/app/d/[token]/DeviceVerification.jsx:3:1
+Module not found: Can't resolve '../../../components/maintenance/PublicMaintenance'
+[0m [90m 1 |[39m [32m'use client'[39m[33m;[39m
+ [90m 2 |[39m
+[31m[1m>[22m[39m[90m 3 |[39m [36mimport[39m [33mPublicMaintenance[39m [36mfrom[39m [32m'../../../components/maintenance/PublicMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 4 |[39m [36mimport[39m { useEffect[33m,[39m useState } [36mfrom[39m [32m'react'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { companyContact [36mas[39m company } [36mfrom[39m [32m'../../../../../shared/companyContact.mjs'[39m[33m;[39m
+ [90m 6 |[39m [36mimport[39m { getApiUrl } [36mfrom[39m [32m'../../../lib/api'[39m[33m;[39m[0m
+
+
+
+Import trace:
+  Server Component:
+    ./apps/web/app/d/[token]/DeviceVerification.jsx
+    ./apps/web/app/d/[token]/page.jsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⚠ Fast Refresh had to perform a full reload when ./apps/web/lib/publicRoutes.mjs changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload when ./apps/web/lib/publicRoutes.mjs changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⨯ ./apps/web/components/network/NetworkDevicesPanel.jsx:6:1
+Module not found: Can't resolve '../maintenance/DeviceMaintenance'
+[0m [90m 4 |[39m [36mimport[39m { createPortal } [36mfrom[39m [32m'react-dom'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { api } [36mfrom[39m [32m'../../lib/api'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m [33mDeviceMaintenance[39m [36mfrom[39m [32m'../maintenance/DeviceMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 7 |[39m [36mimport[39m [33mDeviceQrModal[39m [36mfrom[39m [32m'./DeviceQrModal'[39m[33m;[39m
+ [90m 8 |[39m [36mimport[39m [33mCameraExcelActions[39m [36mfrom[39m [32m'./CameraExcelActions'[39m[33m;[39m
+ [90m 9 |[39m[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/components/network/NetworkDevicesPanel.jsx:6:1
+Module not found: Can't resolve '../maintenance/DeviceMaintenance'
+[0m [90m 4 |[39m [36mimport[39m { createPortal } [36mfrom[39m [32m'react-dom'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { api } [36mfrom[39m [32m'../../lib/api'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m [33mDeviceMaintenance[39m [36mfrom[39m [32m'../maintenance/DeviceMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 7 |[39m [36mimport[39m [33mDeviceQrModal[39m [36mfrom[39m [32m'./DeviceQrModal'[39m[33m;[39m
+ [90m 8 |[39m [36mimport[39m [33mCameraExcelActions[39m [36mfrom[39m [32m'./CameraExcelActions'[39m[33m;[39m
+ [90m 9 |[39m[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/components/network/NetworkDevicesPanel.jsx:6:1
+Module not found: Can't resolve '../maintenance/DeviceMaintenance'
+[0m [90m 4 |[39m [36mimport[39m { createPortal } [36mfrom[39m [32m'react-dom'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { api } [36mfrom[39m [32m'../../lib/api'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m [33mDeviceMaintenance[39m [36mfrom[39m [32m'../maintenance/DeviceMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 7 |[39m [36mimport[39m [33mDeviceQrModal[39m [36mfrom[39m [32m'./DeviceQrModal'[39m[33m;[39m
+ [90m 8 |[39m [36mimport[39m [33mCameraExcelActions[39m [36mfrom[39m [32m'./CameraExcelActions'[39m[33m;[39m
+ [90m 9 |[39m[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/components/network/NetworkDevicesPanel.jsx:6:1
+Module not found: Can't resolve '../maintenance/DeviceMaintenance'
+[0m [90m 4 |[39m [36mimport[39m { createPortal } [36mfrom[39m [32m'react-dom'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { api } [36mfrom[39m [32m'../../lib/api'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m [33mDeviceMaintenance[39m [36mfrom[39m [32m'../maintenance/DeviceMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 7 |[39m [36mimport[39m [33mDeviceQrModal[39m [36mfrom[39m [32m'./DeviceQrModal'[39m[33m;[39m
+ [90m 8 |[39m [36mimport[39m [33mCameraExcelActions[39m [36mfrom[39m [32m'./CameraExcelActions'[39m[33m;[39m
+ [90m 9 |[39m[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/components/network/NetworkDevicesPanel.jsx:6:1
+Module not found: Can't resolve '../maintenance/DeviceMaintenance'
+[0m [90m 4 |[39m [36mimport[39m { createPortal } [36mfrom[39m [32m'react-dom'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { api } [36mfrom[39m [32m'../../lib/api'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m [33mDeviceMaintenance[39m [36mfrom[39m [32m'../maintenance/DeviceMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 7 |[39m [36mimport[39m [33mDeviceQrModal[39m [36mfrom[39m [32m'./DeviceQrModal'[39m[33m;[39m
+ [90m 8 |[39m [36mimport[39m [33mCameraExcelActions[39m [36mfrom[39m [32m'./CameraExcelActions'[39m[33m;[39m
+ [90m 9 |[39m[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/components/network/NetworkDevicesPanel.jsx:6:1
+Module not found: Can't resolve '../maintenance/DeviceMaintenance'
+[0m [90m 4 |[39m [36mimport[39m { createPortal } [36mfrom[39m [32m'react-dom'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { api } [36mfrom[39m [32m'../../lib/api'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m [33mDeviceMaintenance[39m [36mfrom[39m [32m'../maintenance/DeviceMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 7 |[39m [36mimport[39m [33mDeviceQrModal[39m [36mfrom[39m [32m'./DeviceQrModal'[39m[33m;[39m
+ [90m 8 |[39m [36mimport[39m [33mCameraExcelActions[39m [36mfrom[39m [32m'./CameraExcelActions'[39m[33m;[39m
+ [90m 9 |[39m[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/components/network/NetworkDevicesPanel.jsx:6:1
+Module not found: Can't resolve '../maintenance/DeviceMaintenance'
+[0m [90m 4 |[39m [36mimport[39m { createPortal } [36mfrom[39m [32m'react-dom'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { api } [36mfrom[39m [32m'../../lib/api'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m [33mDeviceMaintenance[39m [36mfrom[39m [32m'../maintenance/DeviceMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 7 |[39m [36mimport[39m [33mDeviceQrModal[39m [36mfrom[39m [32m'./DeviceQrModal'[39m[33m;[39m
+ [90m 8 |[39m [36mimport[39m [33mCameraExcelActions[39m [36mfrom[39m [32m'./CameraExcelActions'[39m[33m;[39m
+ [90m 9 |[39m[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/components/network/NetworkDevicesPanel.jsx:6:1
+Module not found: Can't resolve '../maintenance/DeviceMaintenance'
+[0m [90m 4 |[39m [36mimport[39m { createPortal } [36mfrom[39m [32m'react-dom'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { api } [36mfrom[39m [32m'../../lib/api'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m [33mDeviceMaintenance[39m [36mfrom[39m [32m'../maintenance/DeviceMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 7 |[39m [36mimport[39m [33mDeviceQrModal[39m [36mfrom[39m [32m'./DeviceQrModal'[39m[33m;[39m
+ [90m 8 |[39m [36mimport[39m [33mCameraExcelActions[39m [36mfrom[39m [32m'./CameraExcelActions'[39m[33m;[39m
+ [90m 9 |[39m[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/components/network/NetworkDevicesPanel.jsx:6:1
+Module not found: Can't resolve '../maintenance/DeviceMaintenance'
+[0m [90m 4 |[39m [36mimport[39m { createPortal } [36mfrom[39m [32m'react-dom'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { api } [36mfrom[39m [32m'../../lib/api'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m [33mDeviceMaintenance[39m [36mfrom[39m [32m'../maintenance/DeviceMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 7 |[39m [36mimport[39m [33mDeviceQrModal[39m [36mfrom[39m [32m'./DeviceQrModal'[39m[33m;[39m
+ [90m 8 |[39m [36mimport[39m [33mCameraExcelActions[39m [36mfrom[39m [32m'./CameraExcelActions'[39m[33m;[39m
+ [90m 9 |[39m[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/components/network/NetworkDevicesPanel.jsx:6:1
+Module not found: Can't resolve '../maintenance/DeviceMaintenance'
+[0m [90m 4 |[39m [36mimport[39m { createPortal } [36mfrom[39m [32m'react-dom'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { api } [36mfrom[39m [32m'../../lib/api'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m [33mDeviceMaintenance[39m [36mfrom[39m [32m'../maintenance/DeviceMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 7 |[39m [36mimport[39m [33mDeviceQrModal[39m [36mfrom[39m [32m'./DeviceQrModal'[39m[33m;[39m
+ [90m 8 |[39m [36mimport[39m [33mCameraExcelActions[39m [36mfrom[39m [32m'./CameraExcelActions'[39m[33m;[39m
+ [90m 9 |[39m[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/components/network/NetworkDevicesPanel.jsx:6:1
+Module not found: Can't resolve '../maintenance/DeviceMaintenance'
+[0m [90m 4 |[39m [36mimport[39m { createPortal } [36mfrom[39m [32m'react-dom'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { api } [36mfrom[39m [32m'../../lib/api'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m [33mDeviceMaintenance[39m [36mfrom[39m [32m'../maintenance/DeviceMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 7 |[39m [36mimport[39m [33mDeviceQrModal[39m [36mfrom[39m [32m'./DeviceQrModal'[39m[33m;[39m
+ [90m 8 |[39m [36mimport[39m [33mCameraExcelActions[39m [36mfrom[39m [32m'./CameraExcelActions'[39m[33m;[39m
+ [90m 9 |[39m[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/components/network/NetworkDevicesPanel.jsx:6:1
+Module not found: Can't resolve '../maintenance/DeviceMaintenance'
+[0m [90m 4 |[39m [36mimport[39m { createPortal } [36mfrom[39m [32m'react-dom'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { api } [36mfrom[39m [32m'../../lib/api'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m [33mDeviceMaintenance[39m [36mfrom[39m [32m'../maintenance/DeviceMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 7 |[39m [36mimport[39m [33mDeviceQrModal[39m [36mfrom[39m [32m'./DeviceQrModal'[39m[33m;[39m
+ [90m 8 |[39m [36mimport[39m [33mCameraExcelActions[39m [36mfrom[39m [32m'./CameraExcelActions'[39m[33m;[39m
+ [90m 9 |[39m[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/components/network/NetworkDevicesPanel.jsx:6:1
+Module not found: Can't resolve '../maintenance/DeviceMaintenance'
+[0m [90m 4 |[39m [36mimport[39m { createPortal } [36mfrom[39m [32m'react-dom'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { api } [36mfrom[39m [32m'../../lib/api'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m [33mDeviceMaintenance[39m [36mfrom[39m [32m'../maintenance/DeviceMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 7 |[39m [36mimport[39m [33mDeviceQrModal[39m [36mfrom[39m [32m'./DeviceQrModal'[39m[33m;[39m
+ [90m 8 |[39m [36mimport[39m [33mCameraExcelActions[39m [36mfrom[39m [32m'./CameraExcelActions'[39m[33m;[39m
+ [90m 9 |[39m[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⨯ ./apps/web/components/network/NetworkDevicesPanel.jsx:6:1
+Module not found: Can't resolve '../maintenance/DeviceMaintenance'
+[0m [90m 4 |[39m [36mimport[39m { createPortal } [36mfrom[39m [32m'react-dom'[39m[33m;[39m
+ [90m 5 |[39m [36mimport[39m { api } [36mfrom[39m [32m'../../lib/api'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 6 |[39m [36mimport[39m [33mDeviceMaintenance[39m [36mfrom[39m [32m'../maintenance/DeviceMaintenance'[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 7 |[39m [36mimport[39m [33mDeviceQrModal[39m [36mfrom[39m [32m'./DeviceQrModal'[39m[33m;[39m
+ [90m 8 |[39m [36mimport[39m [33mCameraExcelActions[39m [36mfrom[39m [32m'./CameraExcelActions'[39m[33m;[39m
+ [90m 9 |[39m[0m
+
+
+
+Import traces:
+  Client Component Browser:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component Browser]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+  Client Component SSR:
+    ./apps/web/components/network/NetworkDevicesPanel.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Client Component SSR]
+    ./apps/web/app/(dashboard)/network-documentation/[customerId]/page.jsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+

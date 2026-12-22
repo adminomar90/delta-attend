@@ -46,7 +46,7 @@ import {
 } from '../controllers/networkDocsController.js';
 import { requireAuth, requireCurrentAuth } from '../middlewares/authMiddleware.js';
 import { DeviceType } from '../../application/services/networkDocsService.js';
-import { verifyDeviceQr, resolveDeviceQr, deviceLabel, changeDeviceQr } from '../controllers/deviceQrController.js';
+import { findDeviceByIdentifier, verifyDeviceQr, resolveDeviceQr, deviceLabel, changeDeviceQr } from '../controllers/deviceQrController.js';
 import {
   canApproveNetworkBaseline,
   canExportNetworkReports,
@@ -86,6 +86,7 @@ const networkAccess = requireAnyPermission(
 );
 
 networkDocsRoutes.use('/qr', requireCurrentAuth, networkAccess);
+networkDocsRoutes.get('/qr/lookup/:identifier', findDeviceByIdentifier);
 networkDocsRoutes.post('/qr/resolve', resolveDeviceQr);
 networkDocsRoutes.post('/qr/:id/label', deviceLabel);
 networkDocsRoutes.post('/qr/:id/change', canManageNetworkDevices, changeDeviceQr);

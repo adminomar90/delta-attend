@@ -1,4 +1,5 @@
-﻿import { startMaintenanceScheduler } from './maintenance/workflow.js';
+﻿import { NetworkDeviceModel } from './infrastructure/db/models/NetworkDeviceModel.js';
+import { startMaintenanceScheduler } from './maintenance/workflow.js';
 import bcrypt from 'bcryptjs';
 import { app } from './app.js';
 import { connectDatabase } from './config/db.js';
@@ -44,6 +45,8 @@ const start = async () => {
       console.warn('\u26a0 MongoDB connection failed. Running in development mode without database.');
       console.warn('  Install MongoDB or set MONGO_URI environment variable.');
     }
+
+    if (NetworkDeviceModel.db.readyState === 1) await NetworkDeviceModel.backfillShortIds();
 
     app.listen(env.port, () => {
       console.log(`\u2713 API running on port ${env.port}`);

@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { env } from '../../config/env.js';
 import { NetworkDeviceModel as Device } from '../../infrastructure/db/models/NetworkDeviceModel.js';
+import { labelWidths } from '../../../../../shared/deviceLabels.mjs';
 import { renderDeviceLabel } from '../../infrastructure/reports/deviceLabel.js';
 import { AppError, asyncHandler } from '../../shared/errors.js';
 
@@ -34,20 +35,31 @@ export const resolveDeviceQr = asyncHandler(async (req, res) => {
   res.json({ customer: device.customer, branch: device.branch, device: device._id });
 });
 
+export const findDeviceByIdentifier = asyncHandler(async (req, res) => {
+  const id = String(req.params.identifier).trim().toUpperCase();
+  const filter = /^DP-\d{3,}$/.test(id) ? { shortId: id } : /^[A-F0-9]{24}$/.test(id) ? { _id: id } : null;
+  if (!filter) throw missing();
+  const device = await Device.findOne(filter).select('shortId name customer branch').lean();
+  if (!device) throw missing();
+  noCache(res).json(device);
+});
+
 export const deviceLabel = asyncHandler(async (req, res) => {
   noCache(res);
+  const width = req.body?.width ?? 40;
+  if (!labelWidths.includes(width)) throw new AppError('قياس الملصق غير صالح', 400);
   const origin = labelOrigin();
   const { id } = req.params;
   if (!/^[a-f\d]{24}$/i.test(id)) throw missing();
   // Concurrent first previews must all print the same token, even on legacy records.
   await Device.updateOne({ _id: id, qrToken: { $exists: false } },
     { $set: { qrToken: newToken() } }, { timestamps: false });
-  const device = await Device.findById(id).select('name deviceType connectedDeviceType +qrToken').lean();
+  const device = await Device.findById(id).select('shortId name deviceType connectedDeviceType +qrToken').lean();
   if (!device) throw missing();
   if (!device.qrToken) return res.json({ active: false });
   const url = `${origin}/d/${device.qrToken}`;
-  const label = await renderDeviceLabel(device, url);
-  res.json({ active: true, url, ...label });
+  const label = await renderDeviceLabel(device, url, width);
+  res.json({ active: true, url, width, shortId: device.shortId, ...label });
 });
 
 export const changeDeviceQr = asyncHandler(async (req, res) => {

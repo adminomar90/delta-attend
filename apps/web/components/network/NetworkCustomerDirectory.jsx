@@ -27,6 +27,19 @@ export default function NetworkCustomerDirectory() {
   const [error, setError] = useState(''), [info, setInfo] = useState(''), [expanded, setExpanded] = useState({});
   const [editingId, setEditingId] = useState('');
   const requestVersion = useRef(0), submitting = useRef(false);
+  const [match, setMatch] = useState(null);
+  const identifier = search.trim().toUpperCase();
+  useEffect(() => {
+    setMatch(null);
+    if (!/^(DP-\d{3,}|[A-F0-9]{24})$/.test(identifier)) return;
+    let current = true;
+    const timer = setTimeout(() => {
+      api.get('/network-docs/qr/lookup/' + identifier)
+        .then(device => { if (current) setMatch({ identifier, device }); })
+        .catch(err => { if (current) setMatch({ identifier, error: err.message }); });
+    }, 250);
+    return () => { current = false; clearTimeout(timer); };
+  }, [identifier]);
   const visibleCustomers = useMemo(() => filterNetworkCustomers(customers, { search, contractStatus }), [customers, search, contractStatus]);
   const load = useCallback(async () => {
     const version = ++requestVersion.current;
@@ -74,10 +87,14 @@ export default function NetworkCustomerDirectory() {
     {info ? <div className="directory-message success" role="status">{info}</div> : null}
     {summary ? <section className="grid-4 directory-kpis" aria-label="إحصائيات توثيق الشبكة"><KpiCard label="الزبائن" value={summary.customers || 0} hint="الملفات الموثقة" tone="highlight" /><KpiCard label="الفروع" value={summary.branches || 0} hint="مواقع العمل المرتبطة" /><KpiCard label="الأجهزة" value={summary.devices || 0} hint="الأجهزة المسجلة" /><KpiCard label="فروع تحتاج مراجعة" value={summary.outdatedBranches || 0} hint="تغييرات بعد اعتماد التوثيق" tone="warn" /></section> : null}
     <section className="card section directory-filters" aria-label="البحث والفلترة">
-      <label className="directory-search">بحث عن زبون أو فرع<div className="search-control"><input className="input" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="اكتب اسم الزبون، اسم الفرع أو المدينة..." />{search ? <button type="button" className="clear-search" aria-label="مسح البحث" onClick={() => setSearch('')}>&times;</button> : null}</div></label>
+      <label className="directory-search">بحث عن زبون أو فرع أو جهاز<div className="search-control"><input className="input" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="اسم الزبون، الفرع، المدينة أو معرّف الجهاز DP-001" />{search ? <button type="button" className="clear-search" aria-label="مسح البحث" onClick={() => setSearch('')}>&times;</button> : null}</div></label>
       <label className="status-filter">حالة العقد<select className="select" value={contractStatus} onChange={(event) => setContractStatus(event.target.value)}><option value="">جميع الحالات</option>{Object.entries(statusLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
       <div className="results-count" role="status" aria-live="polite"><strong>{visibleCustomers.length}</strong><span>زبون من أصل {customers.length}</span></div>
     </section>
+    {match?.identifier === identifier && (match.device ?
+      <a className="btn btn-primary" href={`/network-documentation/${match.device.customer}?branch=${match.device.branch}&device=${match.device._id}`}>
+        فتح الجهاز <bdi>{match.device.shortId}</bdi> · {match.device.name}
+      </a> : <p role="status">{match.error}</p>)}
     <section aria-label="بطاقات الزبائن" aria-busy={loading}>
       <div className="directory-section-title"><h2>ملفات الزبائن</h2><span>{search || contractStatus ? 'نتائج البحث والفلترة' : 'أحدث الملفات تحديثًا'}</span></div>
       {loading && !customers.length ? <div className="card section empty-directory" role="status">جارٍ تحميل ملفات الزبائن...</div> : visibleCustomers.length ? <div className="customer-cards">{visibleCustomers.map((customer) => {

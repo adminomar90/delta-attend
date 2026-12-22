@@ -2,49 +2,123 @@ import { fileURLToPath } from 'node:url';
 import PDFDocument from 'pdfkit';
 import QRCode from 'qrcode';
 import sharp from 'sharp';
-import { deviceIcon } from './deviceIcon.js';
+import { labelWidths } from '../../../../../shared/deviceLabels.mjs';
+import { deviceIcon, labelDeviceType } from './deviceIcon.js';
 
-const logo = fileURLToPath(new URL('../../../../web/public/brand/delta-wordmark-transparent.png', import.meta.url));
+const logo = fileURLToPath(
+  new URL('../../../../web/public/brand/delta-wordmark-transparent.png', import.meta.url),
+);
 const fontfile = fileURLToPath(new URL('./fonts/arialbd.ttf', import.meta.url));
+const cairo = fileURLToPath(new URL('./fonts/cairo.ttf', import.meta.url));
 const mm = 72 / 25.4;
 
-async function textLayer(value, size, width, height, x, y) {
+const captions = {
+  CAMERA: 'Camera',
+  SWITCH: 'Switch',
+  ROUTER: 'Router',
+  NVR: 'NVR',
+  ACCESS_POINT: 'Access Point',
+  IP_PHONE: 'IP Phone',
+  IP_PBX: 'IP PBX',
+  SERVER: 'Server',
+  FIRE_ALARM: 'Fire Alarm',
+  FINGERPRINT: 'Fingerprint',
+  PRINTER: 'Printer',
+  FIREWALL: 'Firewall',
+  UPS: 'Switch Port',
+  OTHER: 'Device',
+};
+
+async function textLayer(value, size, width, height, x, y, heavy = true) {
   const text = value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-  const { data, info } = await sharp({ text: {
-    text, font: `Arial Bold ${size}`, fontfile, width, align: 'center', wrap: 'word-char', rgba: true,
-  } }).resize(width, height, { fit: 'inside', withoutEnlargement: true }).png().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp({
+    text: {
+      text,
+      font: heavy ? `Cairo Heavy ${size}` : `Arial Bold ${size}`,
+      fontfile: heavy ? cairo : fontfile,
+      rgba: true,
+    },
+  })
+    .resize(width, height, { fit: 'inside', withoutEnlargement: true })
+    .png()
+    .toBuffer({ resolveWithObject: true });
   return { input: data, left: Math.round(x - info.width / 2), top: Math.round(y - info.height / 2) };
 }
 
 // One monochrome master at 24 dots/mm for the preview, print and PDF.
-export async function renderDeviceLabel(device, url) {
+export async function renderDeviceLabel(device, url, widthMm = 40) {
+  if (!labelWidths.includes(widthMm)) throw new RangeError('Invalid sticker width');
+  if (!/^DP-\d{3,}$/.test(device.shortId)) throw new Error('Missing device short ID');
+  const width = widthMm * 24;
+  const split = 506 + (widthMm - 40) * 10;
+  const qrBox = split - 10;
+  const center = (width + split) / 2;
+  const rightWidth = width - split - 60;
+  const type = labelDeviceType(device);
+  const stacked = type === 'SWITCH';
+  const iconWidth = stacked
+    ? Math.min(504, Math.round(rightWidth * 0.82))
+    : Math.round(Math.min(type === 'CAMERA' ? 228 : 174, rightWidth * 0.36));
+  const iconHeight = Math.round(iconWidth * (stacked ? 1 / 6 : type === 'CAMERA' ? 0.75 : 1));
+  const captionWidth = stacked ? rightWidth : rightWidth - iconWidth - 18;
+  const logoWidth = Math.round(rightWidth * 0.96);
+  const badgeWidth = Math.round(rightWidth * 0.8);
   const modules = QRCode.create(url, { errorCorrectionLevel: 'M' }).modules.size;
-  const scale = Math.floor(576 / (modules + 8));
+  const scale = Math.floor(qrBox / (modules + 8));
   const side = scale * (modules + 8);
   const qr = await QRCode.toBuffer(url, { errorCorrectionLevel: 'M', margin: 4, scale });
-  const wordmark = await sharp(logo).ensureAlpha().extractChannel('alpha').negate().resize(337).png().toBuffer();
-  const name = Array.from(device.name.replace(/\s+/g, ' ').trim());
-  const caption = name.length > 60 ? name.slice(0, 59).join('') + '…' : name.join('');
-  const title = await textLayer(caption || 'DELTA+', 58, 344, 256, 762, 437);
-  title.top = Math.min(title.top, 348);
+  const wordmark = await sharp(logo)
+    .ensureAlpha()
+    .extractChannel('alpha')
+    .negate()
+    .resize(logoWidth)
+    .png()
+    .toBuffer();
+  const rules =
+    Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="720" fill="none" stroke="black" stroke-width="8">
+    <path d="M${split} 48V672 M${split + 30} 438H${width - 30}"/>
+    <rect x="${center - badgeWidth / 2}" y="563" width="${badgeWidth}" height="109" rx="23"/>
+  </svg>`);
+  const caption = captions[type].toUpperCase();
+  const lines = caption.length >= 10 ? caption.split(' ') : [caption];
   const layers = [
-    { input: qr, left: Math.floor(300 - side / 2), top: Math.floor(300 - side / 2) },
-    { input: wordmark, left: 594, top: 62 },
-    { input: deviceIcon(device), left: 690, top: 143 },
-    title,
-    await textLayer('ID  ' + String(device._id).toUpperCase(), 48, 892, 76, 480, 632),
+    { input: qr, left: Math.floor((split - side) / 2), top: Math.floor((720 - side) / 2) },
+    { input: rules, left: 0, top: 0 },
+    { input: wordmark, left: Math.round(center - logoWidth / 2), top: Math.round(100 - logoWidth * 0.079) },
+    await textLayer('Managed by Delta Plus', 90, rightWidth, 61, center, 187, false),
+    {
+      input: deviceIcon(device, iconWidth),
+      left: stacked ? Math.round(center - iconWidth / 2) : split + 30,
+      top: Math.round((stacked ? 273 : 325) - iconHeight / 2),
+    },
+    ...(await Promise.all(
+      lines.map((line, index) =>
+        textLayer(
+          line,
+          125,
+          captionWidth,
+          lines.length > 1 ? 63 : stacked ? 82 : 104,
+          stacked ? center : width - 30 - captionWidth / 2,
+          stacked ? 373 : 325 + (index - (lines.length - 1) / 2) * 78,
+        ),
+      ),
+    )),
+    await textLayer('امسح لطلب الصيانة', 130, rightWidth - 8, 81, center, 500),
+    await textLayer(device.shortId, 121, badgeWidth - 44, 72, center, 617),
   ];
-  const image = await sharp({ create: { width: 960, height: 720, channels: 3, background: 'white' } })
-    .composite(layers).png().toBuffer();
+  const image = await sharp({ create: { width, height: 720, channels: 3, background: 'white' } })
+    .composite(layers)
+    .png()
+    .toBuffer();
   const png = await sharp(image).flatten().threshold(160).png().toBuffer();
-  const doc = new PDFDocument({ size: [40 * mm, 30 * mm], margin: 0 });
+  const doc = new PDFDocument({ size: [widthMm * mm, 30 * mm], margin: 0 });
   const chunks = [];
   const pdf = new Promise((resolve, reject) => {
-    doc.on('data', chunk => chunks.push(chunk));
+    doc.on('data', (chunk) => chunks.push(chunk));
     doc.on('end', () => resolve(Buffer.concat(chunks).toString('base64')));
     doc.on('error', reject);
   });
-  doc.image(png, 0, 0, { width: 40 * mm, height: 30 * mm });
+  doc.image(png, 0, 0, { width: widthMm * mm, height: 30 * mm });
   doc.end();
   return { png: png.toString('base64'), pdf: await pdf };
 }

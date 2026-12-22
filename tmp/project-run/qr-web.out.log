@@ -464,3 +464,11 @@
  GET /maintenance-plans/requests 200 in 85ms (compile: 12ms, render: 73ms)
  GET /maintenance-plans/requests/6b2a142ef9b26ff9a656d01f 200 in 134ms (compile: 26ms, render: 108ms)
  GET /maintenance-plans/requests/6b2a142ef9b26ff9a656d01f 200 in 100ms (compile: 20ms, render: 79ms)
+ GET /network-documentation/69c6eed9c8194491ff21f57b 200 in 129ms (compile: 26ms, render: 103ms)
+✓ Compiled in 1465ms
+✓ Compiled in 992ms
+ GET /network-documentation 200 in 1852ms (compile: 1213ms, render: 638ms)
+ GET /network-documentation/69c6eed9c8194491ff21f57b 200 in 322ms (compile: 195ms, render: 127ms)
+✓ Compiled in 278ms
+ GET /network-documentation 200 in 209ms (compile: 12ms, render: 197ms)
+ GET /network-documentation/123456789012345678901234 200 in 351ms (compile: 138ms, render: 213ms)
