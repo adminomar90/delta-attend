@@ -57,17 +57,22 @@ test(
       assert.equal(result.shortId, 'DP-001');
       assert.equal(result.qrToken, undefined);
     }
-    const label = (id, width) =>
+    const label = (id, width, calibration) =>
       fetch(root + '/' + id + '/label', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ width }),
+        body: JSON.stringify({ width, calibration }),
       });
     for (const width of [undefined, 50, 60]) {
       const result = await (await label(a._id, width)).json();
       assert.equal(result.width, width || 40);
       assert.equal(result.url, 'https://example.org/d/' + qrToken);
     }
+    const settings = { scale: 85, offsetX: 1.2, offsetY: -0.4 };
+    const adjusted = await (await label(a._id, 50, settings)).json();
+    assert.deepEqual(adjusted.calibration, settings);
+    assert.equal(adjusted.url, 'https://example.org/d/' + qrToken);
+    assert.equal((await label(a._id, 40, { ...settings, scale: 110 })).status, 400);
     assert.equal((await label(a._id, 45)).status, 400);
     assert.deepEqual(await (await label(b._id, 40)).json(), { active: false });
     await Device.findByIdAndDelete(created._id);

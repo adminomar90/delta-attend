@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 import PDFDocument from 'pdfkit';
 import QRCode from 'qrcode';
 import sharp from 'sharp';
-import { labelWidths } from '../../../../../shared/deviceLabels.mjs';
+import { labelGeometry, labelHeight } from '../../../../../shared/deviceLabels.mjs';
 import { deviceIcon, labelDeviceType } from './deviceIcon.js';
 
 const logo = fileURLToPath(
@@ -46,12 +46,12 @@ async function textLayer(value, size, width, height, x, y, heavy = true) {
 }
 
 // One monochrome master at 24 dots/mm for the preview, print and PDF.
-export async function renderDeviceLabel(device, url, widthMm = 40) {
-  if (!labelWidths.includes(widthMm)) throw new RangeError('Invalid sticker width');
+export async function renderDeviceLabel(device, url, widthMm = 40, calibration) {
+  const layout = labelGeometry(widthMm, calibration);
+  const { pageWidth: width, pageHeight, artWidth, artHeight, left, top, ratio, inset } = layout;
   if (!/^DP-\d{3,}$/.test(device.shortId)) throw new Error('Missing device short ID');
-  const width = widthMm * 24;
   const split = 506 + (widthMm - 40) * 10;
-  const qrBox = split - 10;
+  const qrBox = Math.floor((split - 10) * ratio);
   const center = (width + split) / 2;
   const rightWidth = width - split - 60;
   const type = labelDeviceType(device);
@@ -64,7 +64,11 @@ export async function renderDeviceLabel(device, url, widthMm = 40) {
   const logoWidth = Math.round(rightWidth * 0.96);
   const badgeWidth = Math.round(rightWidth * 0.8);
   const modules = QRCode.create(url, { errorCorrectionLevel: 'M' }).modules.size;
-  const scale = Math.floor(qrBox / (modules + 8));
+  // Render whole modules at the final resolution, with a four-module quiet zone.
+  const qrCenter = Math.round((split * ratio) / 2);
+  const scale = Math.floor(
+    Math.min(qrBox / (modules + 8), (2 * (qrCenter - inset)) / modules, (artHeight - 2 * inset) / modules),
+  );
   const side = scale * (modules + 8);
   const qr = await QRCode.toBuffer(url, { errorCorrectionLevel: 'M', margin: 4, scale });
   const wordmark = await sharp(logo)
@@ -82,7 +86,6 @@ export async function renderDeviceLabel(device, url, widthMm = 40) {
   const caption = captions[type].toUpperCase();
   const lines = caption.length >= 10 ? caption.split(' ') : [caption];
   const layers = [
-    { input: qr, left: Math.floor((split - side) / 2), top: Math.floor((720 - side) / 2) },
     { input: rules, left: 0, top: 0 },
     { input: wordmark, left: Math.round(center - logoWidth / 2), top: Math.round(100 - logoWidth * 0.079) },
     await textLayer('Managed by Delta Plus', 90, rightWidth, 61, center, 187, false),
@@ -106,19 +109,31 @@ export async function renderDeviceLabel(device, url, widthMm = 40) {
     await textLayer('امسح لطلب الصيانة', 130, rightWidth - 8, 81, center, 500),
     await textLayer(device.shortId, 121, badgeWidth - 44, 72, center, 617),
   ];
-  const image = await sharp({ create: { width, height: 720, channels: 3, background: 'white' } })
+  const original = await sharp({ create: { width, height: pageHeight, channels: 3, background: 'white' } })
     .composite(layers)
     .png()
     .toBuffer();
+  const artwork = await sharp(original).resize(artWidth, artHeight, { fit: 'inside' }).png().toBuffer();
+  const image = await sharp({ create: { width, height: pageHeight, channels: 3, background: 'white' } })
+    .composite([
+      { input: artwork, left, top },
+      {
+        input: qr,
+        left: left + qrCenter - Math.floor(side / 2),
+        top: top + Math.floor((artHeight - side) / 2),
+      },
+    ])
+    .png()
+    .toBuffer();
   const png = await sharp(image).flatten().threshold(160).png().toBuffer();
-  const doc = new PDFDocument({ size: [widthMm * mm, 30 * mm], margin: 0 });
+  const doc = new PDFDocument({ size: [widthMm * mm, labelHeight * mm], margin: 0 });
   const chunks = [];
   const pdf = new Promise((resolve, reject) => {
     doc.on('data', (chunk) => chunks.push(chunk));
     doc.on('end', () => resolve(Buffer.concat(chunks).toString('base64')));
     doc.on('error', reject);
   });
-  doc.image(png, 0, 0, { width: widthMm * mm, height: 30 * mm });
+  doc.image(png, 0, 0, { width: widthMm * mm, height: labelHeight * mm });
   doc.end();
   return { png: png.toString('base64'), pdf: await pdf };
 }

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import QRCode from 'qrcode';
 import sharp from 'sharp';
+import { labelGeometry } from '../../../shared/deviceLabels.mjs';
 import { deviceIcon } from '../src/infrastructure/reports/deviceIcon.js';
 import { renderDeviceLabel } from '../src/infrastructure/reports/deviceLabel.js';
 
@@ -15,7 +16,10 @@ test('registered types take precedence over legacy names and port descriptions',
 
 test('thermal labels have distinct icons and preserve every QR pixel including the quiet zone', async () => {
   const url = 'https://example.org/d/0123456789abcdef0123456789abcdef';
-  const scale = Math.floor(496 / (QRCode.create(url, { errorCorrectionLevel: 'M' }).modules.size + 8));
+  const fit = 26 / 30;
+  const scale = Math.floor(
+    (496 * fit) / (QRCode.create(url, { errorCorrectionLevel: 'M' }).modules.size + 8),
+  );
   const qr = await QRCode.toBuffer(url, { errorCorrectionLevel: 'M', margin: 4, scale });
   const { data, info } = await sharp(qr).greyscale().raw().toBuffer({ resolveWithObject: true });
   const offset = Math.floor(360 - info.width / 2);
@@ -46,14 +50,14 @@ test('thermal labels have distinct icons and preserve every QR pixel including t
     const crop = (area) => image.clone().extract(area).greyscale().raw().toBuffer();
     assert.deepEqual(
       await crop({
-        left: Math.floor((506 - info.width) / 2),
+        left: 64 + Math.round(253 * fit) - Math.floor(info.width / 2),
         top: offset,
         width: info.width,
         height: info.height,
       }),
       data,
     );
-    const icon = await crop({ left: 536, top: 231, width: 142, height: 188 });
+    const icon = await crop({ left: 528, top: 248, width: 124, height: 162 });
     assert.ok(icon.includes(0) && icon.every((pixel) => pixel === 0 || pixel === 255));
     icons.add(icon.toString('base64'));
   }
@@ -72,7 +76,9 @@ test('all three thermal sizes produce a single exact-size PDF and a monochrome p
     assert.deepEqual([info.width, info.height], [width * 24, 720]);
     assert.ok(data.every((p) => p === 0 || p === 255));
     const split = 506 + (width - 40) * 10;
-    const pixel = (x, y) => data[y * info.width + x];
+    const fit = 26 / 30;
+    const pixel = (x, y) =>
+      data[(48 + Math.round(y * fit)) * info.width + Math.round(width * 12 * (1 - fit) + x * fit)];
     const center = (info.width + split) / 2;
     for (const y of [50, 350, 668]) assert.equal(pixel(split, y), 0);
     for (const y of [438, 563, 672]) assert.equal(pixel(center, y), 0);
@@ -90,4 +96,51 @@ test('all three thermal sizes produce a single exact-size PDF and a monochrome p
       assert.ok(Math.abs((Number(sheets[0][idx]) * 25.4) / 72 - mm) < 0.001);
   }
   await assert.rejects(renderDeviceLabel(device, url, 55), RangeError);
+});
+
+test('calibration keeps every black dot at least 2 mm inside the paper without cropping or rescaling during translation', async () => {
+  const device = { deviceType: 'SWITCH', shortId: 'DP-013' };
+  const url = 'https://example.org/d/0123456789abcdef0123456789abcdef';
+  for (const width of [40, 50, 60])
+    for (const scale of [70, 85, 100]) {
+      let reference;
+      for (const sign of [0, -1, 1]) {
+        const calibration = { scale, offsetX: 100 * sign, offsetY: 100 * sign };
+        const layout = labelGeometry(width, calibration);
+        const { png } = await renderDeviceLabel(device, url, width, calibration);
+        const { data, info } = await sharp(Buffer.from(png, 'base64'))
+          .greyscale()
+          .raw()
+          .toBuffer({ resolveWithObject: true });
+        assert.deepEqual([info.width, info.height], [width * 24, 720]);
+        let left = info.width,
+          top = info.height,
+          right = 0,
+          bottom = 0,
+          count = 0;
+        for (let idx = 0; idx < data.length; idx++)
+          if (data[idx] === 0) {
+            const x = idx % info.width,
+              y = Math.floor(idx / info.width);
+            left = Math.min(left, x);
+            top = Math.min(top, y);
+            right = Math.max(right, x);
+            bottom = Math.max(bottom, y);
+            count++;
+          }
+        assert.ok(Math.min(left, top, info.width - 1 - right, info.height - 1 - bottom) >= 48);
+        assert.ok(count > 0);
+        if (!sign) {
+          assert.ok(Math.abs(layout.left + layout.artWidth / 2 - info.width / 2) <= 0.5);
+          assert.ok(Math.abs(layout.top + layout.artHeight / 2 - info.height / 2) <= 0.5);
+          reference = { left, top, count };
+        } else {
+          assert.equal(count, reference.count);
+          assert.ok(Math.abs(left - reference.left - sign * layout.maxX * 24) <= 1);
+          assert.ok(Math.abs(top - reference.top - sign * layout.maxY * 24) <= 1);
+        }
+      }
+    }
+  for (const scale of [69, 101, NaN])
+    assert.throws(() => labelGeometry(40, { scale, offsetX: 0, offsetY: 0 }), RangeError);
 });

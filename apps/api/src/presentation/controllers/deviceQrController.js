@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import { env } from '../../config/env.js';
 import { NetworkDeviceModel as Device } from '../../infrastructure/db/models/NetworkDeviceModel.js';
-import { labelWidths } from '../../../../../shared/deviceLabels.mjs';
+import { labelGeometry, labelWidths } from '../../../../../shared/deviceLabels.mjs';
 import { renderDeviceLabel } from '../../infrastructure/reports/deviceLabel.js';
 import { AppError, asyncHandler } from '../../shared/errors.js';
 
@@ -48,6 +48,12 @@ export const deviceLabel = asyncHandler(async (req, res) => {
   noCache(res);
   const width = req.body?.width ?? 40;
   if (!labelWidths.includes(width)) throw new AppError('قياس الملصق غير صالح', 400);
+  let calibration;
+  try {
+    calibration = labelGeometry(width, req.body?.calibration).calibration;
+  } catch {
+    throw new AppError('إعدادات معايرة الطباعة غير صالحة', 400);
+  }
   const origin = labelOrigin();
   const { id } = req.params;
   if (!/^[a-f\d]{24}$/i.test(id)) throw missing();
@@ -58,8 +64,8 @@ export const deviceLabel = asyncHandler(async (req, res) => {
   if (!device) throw missing();
   if (!device.qrToken) return res.json({ active: false });
   const url = `${origin}/d/${device.qrToken}`;
-  const label = await renderDeviceLabel(device, url, width);
-  res.json({ active: true, url, width, shortId: device.shortId, ...label });
+  const label = await renderDeviceLabel(device, url, width, calibration);
+  res.json({ active: true, url, width, calibration, shortId: device.shortId, ...label });
 });
 
 export const changeDeviceQr = asyncHandler(async (req, res) => {
